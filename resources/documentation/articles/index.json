@@ -197,6 +197,20 @@
                             "text": " — Let people rearrange the tab bar with a More screen and a drag-and-drop editor, within the tabs, locks and limits you declare."
                         }
                     ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Add chat to your app",
+                            "link": 12
+                        },
+                        {
+                            "text": " — Coming soon. Native one-to-one and group chat with an offline outbox, receipts, typing, photos and files, on your own Laravel backend."
+                        }
+                    ]
                 }
             ]
         },
@@ -210,7 +224,7 @@
                     "runs": [
                         {
                             "text": "Installation",
-                            "link": 12
+                            "link": 13
                         },
                         {
                             "text": " — Install Firstlight and Laravel Boost, and make the native renderers available to a NativePHP application."
@@ -224,7 +238,7 @@
                     "runs": [
                         {
                             "text": "Start a new app",
-                            "link": 13
+                            "link": 14
                         },
                         {
                             "text": " — Describe your app to a coding agent, confirm the plan it proposes, and get a themed NativePHP app with Firstlight screens, the plugins it needs, and Pest tests."
@@ -238,7 +252,7 @@
                     "runs": [
                         {
                             "text": "Build with a coding agent",
-                            "link": 14
+                            "link": 15
                         },
                         {
                             "text": " — What the Boost guideline, the "
@@ -273,7 +287,7 @@
                     "runs": [
                         {
                             "text": "Add your first component",
-                            "link": 15
+                            "link": 16
                         },
                         {
                             "text": " — Add a complete Segmented control with server-backed state."
@@ -287,7 +301,7 @@
                     "runs": [
                         {
                             "text": "Theming",
-                            "link": 16
+                            "link": 17
                         },
                         {
                             "text": " — Configure the semantic NativePHP theme tokens inherited by Firstlight components."
@@ -301,7 +315,7 @@
                     "runs": [
                         {
                             "text": "Use custom icons",
-                            "link": 17
+                            "link": 18
                         },
                         {
                             "text": " — Install SVGs from Lucide, Heroicons, Font Awesome and other sets with "
@@ -322,7 +336,7 @@
                     "runs": [
                         {
                             "text": "Support landscape and iPad",
-                            "link": 18
+                            "link": 19
                         },
                         {
                             "text": " — Turn on landscape and iPad in NativePHP's config, and use Firstlight's Android tab bar so tabs make room for the keyboard and short landscape screens."
@@ -341,7 +355,7 @@
                     "runs": [
                         {
                             "text": "Guard screens",
-                            "link": 19
+                            "link": 20
                         },
                         {
                             "text": " — Keep signed-out or locked users off protected screens with route middleware, re-check on resume, and test both."
@@ -355,7 +369,7 @@
                     "runs": [
                         {
                             "text": "Validate fields",
-                            "link": 20
+                            "link": 21
                         },
                         {
                             "text": " — Show Laravel validation messages on Firstlight fields with "
@@ -383,7 +397,7 @@
                     "runs": [
                         {
                             "text": "Submit forms",
-                            "link": 21
+                            "link": 22
                         },
                         {
                             "text": " — Validate Firstlight fields, run a PHP action once, and publish success Feedback."
@@ -397,7 +411,7 @@
                     "runs": [
                         {
                             "text": "Authorize actions",
-                            "link": 22
+                            "link": 23
                         },
                         {
                             "text": " — Hide, disable, or guard Firstlight actions with Laravel Gate and Policy decisions."
@@ -411,7 +425,7 @@
                     "runs": [
                         {
                             "text": "Paginate lists",
-                            "link": 23
+                            "link": 24
                         },
                         {
                             "text": " — Bind Laravel paginators to List pull-to-refresh and end-reached."
@@ -425,7 +439,7 @@
                     "runs": [
                         {
                             "text": "Destroy list items",
-                            "link": 24
+                            "link": 25
                         },
                         {
                             "text": " — Authorize Confirmation Dialog deletion of List rows by stable keys."
@@ -439,7 +453,7 @@
                     "runs": [
                         {
                             "text": "Keep drafts across navigation",
-                            "link": 25
+                            "link": 26
                         },
                         {
                             "text": " — Keep a screen's unsaved changes when the user goes back, and offer them when the screen reopens."
@@ -453,7 +467,7 @@
                     "runs": [
                         {
                             "text": "Show connectivity and refresh on reconnect",
-                            "link": 26
+                            "link": 27
                         },
                         {
                             "text": " — Show Offline and sync status in the nav bar subtitle, display your app's write queue, and refresh stale data when the device comes back online."
@@ -467,7 +481,7 @@
                     "runs": [
                         {
                             "text": "Show data freshness",
-                            "link": 27
+                            "link": 28
                         },
                         {
                             "text": " — Tell users how old a screen's data is, that they're seeing cached data while offline, and that a refresh failed, with a Try again action."
@@ -481,7 +495,7 @@
                     "runs": [
                         {
                             "text": "Play haptics",
-                            "link": 28
+                            "link": 29
                         },
                         {
                             "text": " — Use the haptics Firstlight controls and Feedback already play, give keypads and buttons a touch haptic, play outcomes from PHP, and turn haptics off."
@@ -495,7 +509,7 @@
                     "runs": [
                         {
                             "text": "Test screens",
-                            "link": 29
+                            "link": 30
                         },
                         {
                             "text": " — Scaffold a screen with "
@@ -523,7 +537,7 @@
                     "runs": [
                         {
                             "text": "Localize chrome",
-                            "link": 30
+                            "link": 31
                         },
                         {
                             "text": " — Override Firstlight-owned chrome labels and inherit application locale and timezone for Date and Time pickers."
@@ -542,7 +556,7 @@
                     "runs": [
                         {
                             "text": "What Firstlight is",
-                            "link": 31
+                            "link": 32
                         },
                         {
                             "text": " — The app-shell layer for NativePHP: what Firstlight provides, what NativePHP and Mobile UI provide, and what Firstlight is not."
@@ -556,7 +570,7 @@
                     "runs": [
                         {
                             "text": "Accessibility",
-                            "link": 32
+                            "link": 33
                         },
                         {
                             "text": " — What VoiceOver, TalkBack, larger-text, right-to-left, and Reduce Motion users get, what is tested, what is still unverified, and what your app owns."
@@ -570,7 +584,7 @@
                     "runs": [
                         {
                             "text": "SuperNative components",
-                            "link": 33
+                            "link": 34
                         },
                         {
                             "text": " — Understand how an EDGE component becomes genuine platform UI."
@@ -584,7 +598,7 @@
                     "runs": [
                         {
                             "text": "Server-authoritative state",
-                            "link": 34
+                            "link": 35
                         },
                         {
                             "text": " — Understand interaction, PHP acceptance, and native reconciliation."
@@ -603,7 +617,7 @@
                     "runs": [
                         {
                             "text": "Activity Indicator",
-                            "link": 35
+                            "link": 36
                         },
                         {
                             "text": " — Communicate indeterminate native activity with semantic sizes and one polite appearance announcement."
@@ -617,7 +631,7 @@
                     "runs": [
                         {
                             "text": "Button",
-                            "link": 36
+                            "link": 37
                         },
                         {
                             "text": " — Look up labelled actions, semantic variants, loading and disabled states, accessibility, and adapter behaviour."
@@ -631,7 +645,7 @@
                     "runs": [
                         {
                             "text": "Callout",
-                            "link": 37
+                            "link": 38
                         },
                         {
                             "text": " — Present persistent semantic messages with one optional labelled action."
@@ -645,7 +659,7 @@
                     "runs": [
                         {
                             "text": "Transient Feedback",
-                            "link": 38
+                            "link": 39
                         },
                         {
                             "text": " — Publish queued app-level outcomes with semantic tones, optional actions, and automatic or held lifetime."
@@ -659,7 +673,7 @@
                     "runs": [
                         {
                             "text": "Badge",
-                            "link": 39
+                            "link": 40
                         },
                         {
                             "text": " — Present compact display-only counts or short markers with semantic tones and contextual accessibility."
@@ -673,7 +687,7 @@
                     "runs": [
                         {
                             "text": "Checkbox",
-                            "link": 40
+                            "link": 41
                         },
                         {
                             "text": " — Configure strict Boolean form and checklist state with server-authoritative proposals."
@@ -687,7 +701,7 @@
                     "runs": [
                         {
                             "text": "Choice Group",
-                            "link": 41
+                            "link": 42
                         },
                         {
                             "text": " — Configure visible single-radio or multiple-checkbox choice rows with stable values."
@@ -701,7 +715,7 @@
                     "runs": [
                         {
                             "text": "Reorder List",
-                            "link": 42
+                            "link": 43
                         },
                         {
                             "text": " — Let people reorder items, optionally across sections, by dragging or with accessibility actions."
@@ -715,7 +729,7 @@
                     "runs": [
                         {
                             "text": "Chat",
-                            "link": 43
+                            "link": 44
                         },
                         {
                             "text": " — Show a conversation with grouped bubbles, photos and files, receipts, typing and a windowed mode for long chats."
@@ -729,7 +743,7 @@
                     "runs": [
                         {
                             "text": "Chat Composer",
-                            "link": 44
+                            "link": 45
                         },
                         {
                             "text": " — Write and send messages with a growing field, attachments and throttled typing events."
@@ -743,7 +757,7 @@
                     "runs": [
                         {
                             "text": "Media",
-                            "link": 45
+                            "link": 46
                         },
                         {
                             "text": " — Capture one image or document into Storage with optional crop and ValidatesFields."
@@ -757,7 +771,7 @@
                     "runs": [
                         {
                             "text": "Alert Dialog",
-                            "link": 46
+                            "link": 47
                         },
                         {
                             "text": " — Present one native acknowledgement with a single action."
@@ -771,7 +785,7 @@
                     "runs": [
                         {
                             "text": "Confirmation Dialog",
-                            "link": 47
+                            "link": 48
                         },
                         {
                             "text": " — Ask for one native confirmation with explicit cancellation and destructive action semantics."
@@ -785,7 +799,7 @@
                     "runs": [
                         {
                             "text": "Modal",
-                            "link": 48
+                            "link": 49
                         },
                         {
                             "text": " — Present authored content in a full-screen native overlay with server-controlled dismissal."
@@ -799,7 +813,7 @@
                     "runs": [
                         {
                             "text": "Bottom Sheet",
-                            "link": 49
+                            "link": 50
                         },
                         {
                             "text": " — Present authored content in a native bottom sheet with server-controlled dismissal."
@@ -813,7 +827,7 @@
                     "runs": [
                         {
                             "text": "Date Picker",
-                            "link": 50
+                            "link": 51
                         },
                         {
                             "text": " — Choose strict nullable calendar dates with inclusive bounds and native confirmation."
@@ -827,7 +841,7 @@
                     "runs": [
                         {
                             "text": "Time Picker",
-                            "link": 51
+                            "link": 52
                         },
                         {
                             "text": " — Choose strict nullable wall-clock times with localized native confirmation."
@@ -841,7 +855,7 @@
                     "runs": [
                         {
                             "text": "Icon Button",
-                            "link": 52
+                            "link": 53
                         },
                         {
                             "text": " — Configure compact icon-only actions, platform icon overrides, semantic variants, states, and accessibility."
@@ -855,7 +869,7 @@
                     "runs": [
                         {
                             "text": "List Item",
-                            "link": 53
+                            "link": 54
                         },
                         {
                             "text": " — Configure tappable application rows with leading identity, trailing affordances, disabled behaviour, and platform icon overrides."
@@ -869,7 +883,7 @@
                     "runs": [
                         {
                             "text": "List",
-                            "link": 54
+                            "link": 55
                         },
                         {
                             "text": " — Compose finite vertical collections of List Item rows with optional grouped sections and refresh or pagination hooks."
@@ -883,7 +897,7 @@
                     "runs": [
                         {
                             "text": "List Section",
-                            "link": 55
+                            "link": 56
                         },
                         {
                             "text": " — Group List Item rows with optional headers and footers inside a parent List."
@@ -897,7 +911,7 @@
                     "runs": [
                         {
                             "text": "Pill Group",
-                            "link": 56
+                            "link": 57
                         },
                         {
                             "text": " — Configure compact single- or multiple-selection native options."
@@ -911,7 +925,7 @@
                     "runs": [
                         {
                             "text": "Progress",
-                            "link": 57
+                            "link": 58
                         },
                         {
                             "text": " — Communicate determinate or indeterminate work with strict values and native accessibility."
@@ -925,7 +939,7 @@
                     "runs": [
                         {
                             "text": "Segmented",
-                            "link": 58
+                            "link": 59
                         },
                         {
                             "text": " — Look up the Segmented control's complete public contract and platform evidence."
@@ -939,7 +953,7 @@
                     "runs": [
                         {
                             "text": "Tabs",
-                            "link": 59
+                            "link": 60
                         },
                         {
                             "text": " — Switch between sections of one object with stable values, counts, and native tab semantics."
@@ -953,7 +967,7 @@
                     "runs": [
                         {
                             "text": "Search Field",
-                            "link": 60
+                            "link": 61
                         },
                         {
                             "text": " — Configure native query entry, clear, submission, and synchronisation behaviour."
@@ -967,7 +981,7 @@
                     "runs": [
                         {
                             "text": "Select",
-                            "link": 61
+                            "link": 62
                         },
                         {
                             "text": " — Choose one stable string or integer value with automatic searchable presentation for larger option sets."
@@ -981,7 +995,7 @@
                     "runs": [
                         {
                             "text": "Slider",
-                            "link": 62
+                            "link": 63
                         },
                         {
                             "text": " — Choose one strictly validated numeric value from an evenly spaced native range."
@@ -995,7 +1009,7 @@
                     "runs": [
                         {
                             "text": "Stepper",
-                            "link": 63
+                            "link": 64
                         },
                         {
                             "text": " — Increment or decrement an exact bounded number while PHP remains authoritative."
@@ -1009,7 +1023,7 @@
                     "runs": [
                         {
                             "text": "Status Label",
-                            "link": 64
+                            "link": 65
                         },
                         {
                             "text": " — Look up display-only status text, semantic tones, accessibility, and platform evidence."
@@ -1023,7 +1037,7 @@
                     "runs": [
                         {
                             "text": "Metric",
-                            "link": 65
+                            "link": 66
                         },
                         {
                             "text": " — Display one labelled value with tabular figures, optional detail and grouped accessibility."
@@ -1037,7 +1051,7 @@
                     "runs": [
                         {
                             "text": "Text Field",
-                            "link": 66
+                            "link": 67
                         },
                         {
                             "text": " — Configure native single-line editing, input hints, icons, and synchronisation."
@@ -1051,7 +1065,7 @@
                     "runs": [
                         {
                             "text": "Text Area",
-                            "link": 67
+                            "link": 68
                         },
                         {
                             "text": " — Configure native multiline editing, line bounds, validation, accessibility, and synchronisation."
@@ -1065,7 +1079,7 @@
                     "runs": [
                         {
                             "text": "Code Editor",
-                            "link": 68
+                            "link": 69
                         },
                         {
                             "text": " — Edit JSON, YAML, env, and plain text with native indentation, a key row, and follow mode for live logs."
@@ -1079,7 +1093,7 @@
                     "runs": [
                         {
                             "text": "Toolbar",
-                            "link": 69
+                            "link": 70
                         },
                         {
                             "text": " — Give a screen a bottom row of icon actions with one separate primary action, drawn by each platform's own toolbar."
@@ -1093,7 +1107,7 @@
                     "runs": [
                         {
                             "text": "Toolbar Item",
-                            "link": 70
+                            "link": 71
                         },
                         {
                             "text": " — Configure one toolbar action, menu or primary action with badges, disabled state and accessibility."
@@ -1107,7 +1121,7 @@
                     "runs": [
                         {
                             "text": "Switch",
-                            "link": 71
+                            "link": 72
                         },
                         {
                             "text": " — Configure native boolean settings, server-authoritative state, and accessibility."
@@ -1126,7 +1140,7 @@
                     "runs": [
                         {
                             "text": "ValidatesFields",
-                            "link": 72
+                            "link": 73
                         },
                         {
                             "text": " — Look up the public "
@@ -1147,7 +1161,7 @@
                     "runs": [
                         {
                             "text": "Screen assertions",
-                            "link": 73
+                            "link": 74
                         },
                         {
                             "text": " — Look up the Firstlight "
@@ -1175,7 +1189,7 @@
                     "runs": [
                         {
                             "text": "Compatibility",
-                            "link": 74
+                            "link": 75
                         },
                         {
                             "text": " — Check the currently supported PHP, NativePHP, iOS, Android, and Swift versions."
@@ -1233,6 +1247,10 @@
         {
             "label": "Let people customise their tabs",
             "url": "how-to/let-people-customise-tabs.md"
+        },
+        {
+            "label": "Add chat to your app",
+            "url": "how-to/add-chat.md"
         },
         {
             "label": "Installation",

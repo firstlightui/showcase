@@ -3,7 +3,13 @@
     "name": "firstlightui/showcase",
     "type": "project",
     "description": "The official showcase app for Firstlight UI NativePHP controls.",
-    "keywords": ["android", "ios", "nativephp", "showcase", "ui"],
+    "keywords": [
+        "android",
+        "ios",
+        "nativephp",
+        "showcase",
+        "ui"
+    ],
     "license": "MIT",
     "homepage": "https://firstlightui.dev",
     "authors": [
@@ -21,12 +27,12 @@
         "php": "^8.4",
         "firstlightui/app-guard": "^1.0",
         "firstlightui/app-shortcuts": "^1.0@alpha",
-        "firstlightui/chat": "dev-main",
-        "firstlightui/chat-server": "dev-main",
+        "firstlightui/chat": "^1.0@beta",
+        "firstlightui/chat-server": "^1.0@beta",
         "firstlightui/custom-tabs": "^1.0",
         "firstlightui/local-ai": "^1.0",
         "firstlightui/local-ocr": "^1.0",
-        "firstlightui/nativephp": "^1.3.0-beta1",
+        "firstlightui/nativephp": "^1.3.0-beta2",
         "laravel/framework": "^13.8",
         "laravel/tinker": "^3.0",
         "nativephp/mobile": "^4.9.0",
@@ -122,18 +128,6 @@
             "name": "nativephp-plugins",
             "type": "composer",
             "url": "https://plugins.nativephp.com"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/firstlightui/chat"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/firstlightui/chat-protocol"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/firstlightui/chat-server"
         }
     ]
 }

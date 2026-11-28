@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d975b1b433951e925d69ad184658ab7a",
+    "content-hash": "2460994f794c033e1b0ff10259a756e3",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -852,7 +852,7 @@
         },
         {
             "name": "firstlightui/chat",
-            "version": "dev-main",
+            "version": "1.0.0-beta1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/chat.git",
@@ -877,7 +877,6 @@
                 "orchestra/testbench": "^11.0",
                 "pestphp/pest": "^4.0|^5.0"
             },
-            "default-branch": true,
             "type": "nativephp-plugin",
             "extra": {
                 "laravel": {
@@ -894,16 +893,7 @@
                     "FirstlightUI\\Chat\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "pest"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -927,7 +917,8 @@
                 "issues": "https://github.com/firstlightui/chat/issues",
                 "source": "https://github.com/firstlightui/chat"
             },
-            "time": "2026-11-28T16:46:04+00:00"
+            "time": "2026-11-28T16:46:04+00:00",
+            "published-time": "2026-11-28T20:11:25+00:00"
         },
         {
             "name": "firstlightui/chat-protocol",
@@ -955,16 +946,7 @@
                     "FirstlightUI\\ChatProtocol\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "pest"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -987,11 +969,12 @@
                 "issues": "https://github.com/firstlightui/chat-protocol/issues",
                 "source": "https://github.com/firstlightui/chat-protocol"
             },
-            "time": "2026-11-28T09:23:39+00:00"
+            "time": "2026-11-28T09:23:39+00:00",
+            "published-time": "2026-11-28T20:10:23+00:00"
         },
         {
             "name": "firstlightui/chat-server",
-            "version": "dev-main",
+            "version": "1.0.0-beta1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/chat-server.git",
@@ -1018,16 +1001,15 @@
                 "orchestra/testbench": "^11.0",
                 "pestphp/pest": "^4.0|^5.0"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
-                    "providers": [
-                        "FirstlightUI\\ChatServer\\ChatServiceProvider"
-                    ],
                     "aliases": {
                         "Chat": "FirstlightUI\\ChatServer\\Facades\\Chat"
-                    }
+                    },
+                    "providers": [
+                        "FirstlightUI\\ChatServer\\ChatServiceProvider"
+                    ]
                 }
             },
             "autoload": {
@@ -1035,16 +1017,7 @@
                     "FirstlightUI\\ChatServer\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "pest"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1067,7 +1040,8 @@
                 "issues": "https://github.com/firstlightui/chat-server/issues",
                 "source": "https://github.com/firstlightui/chat-server"
             },
-            "time": "2026-11-28T09:36:00+00:00"
+            "time": "2026-11-28T09:36:00+00:00",
+            "published-time": "2026-11-28T20:12:43+00:00"
         },
         {
             "name": "firstlightui/custom-tabs",
@@ -1264,16 +1238,16 @@
         },
         {
             "name": "firstlightui/nativephp",
-            "version": "v1.3.0-beta1",
+            "version": "v1.3.0-beta2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/nativephp.git",
-                "reference": "645519723e32a207b8d9e5fd12be48ef608ffe40"
+                "reference": "4afd80b99d7098531b6d14710e8f49c45743f8e6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/nativephp/zipball/645519723e32a207b8d9e5fd12be48ef608ffe40",
-                "reference": "645519723e32a207b8d9e5fd12be48ef608ffe40",
+                "url": "https://api.github.com/repos/firstlightui/nativephp/zipball/4afd80b99d7098531b6d14710e8f49c45743f8e6",
+                "reference": "4afd80b99d7098531b6d14710e8f49c45743f8e6",
                 "shasum": ""
             },
             "require": {
@@ -1334,8 +1308,8 @@
                 "issues": "https://github.com/firstlightui/nativephp/issues",
                 "source": "https://github.com/firstlightui/nativephp"
             },
-            "time": "2026-11-28T08:53:26+00:00",
-            "published-time": "2026-11-28T08:53:38+00:00"
+            "time": "2026-11-28T20:26:14+00:00",
+            "published-time": "2026-11-28T20:26:19+00:00"
         },
         {
             "name": "fruitcake/php-cors",
@@ -11544,8 +11518,8 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "firstlightui/app-shortcuts": 15,
-        "firstlightui/chat": 20,
-        "firstlightui/chat-server": 20
+        "firstlightui/chat": 10,
+        "firstlightui/chat-server": 10
     },
     "prefer-stable": true,
     "prefer-lowest": false,

@@ -338,6 +338,35 @@
                     "term": {
                         "runs": [
                             {
+                                "text": "timezone",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Accepted type",
+                            "runs": [
+                                {
+                                    "text": "IANA timezone, such as "
+                                },
+                                {
+                                    "text": "Australia/Sydney",
+                                    "code": true
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Purpose",
+                            "text": "Day separators and times use it instead of the phone's timezone."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
                                 "text": "count",
                                 "code": true
                             },
@@ -1110,7 +1139,14 @@
                             "strong": true
                         },
                         {
-                            "text": " A separator precedes each calendar day, in the application locale and timezone. Tap a bubble to show its time."
+                            "text": " A separator precedes each calendar day, in the application locale and the phone's timezone, or "
+                        },
+                        {
+                            "text": "timezone",
+                            "code": true
+                        },
+                        {
+                            "text": " when set. Tap a bubble to show its time."
                         }
                     ]
                 },

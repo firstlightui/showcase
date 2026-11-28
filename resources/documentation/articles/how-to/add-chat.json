@@ -1,0 +1,405 @@
+{
+    "id": "how-to/add-chat",
+    "title": "Add chat to your app",
+    "description": "Coming soon. Recipe for native one-to-one and group chat with an offline outbox, receipts, typing, photos and files, on your own Laravel backend.",
+    "group": "Guides",
+    "anchors": {
+        "add-chat-to-your-app": "overview",
+        "the-pieces": "the-pieces",
+        "1-add-the-server-to-your-backend": "1-add-the-server-to-your-backend",
+        "2-add-the-plugin-to-the-app": "2-add-the-plugin-to-the-app",
+        "3-build-the-conversation-screen": "3-build-the-conversation-screen",
+        "what-to-expect": "what-to-expect"
+    },
+    "chapters": {
+        "overview": {
+            "title": "Overview",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Coming soon.",
+                            "strong": true
+                        },
+                        {
+                            "text": " The chat packages are in beta: they work end to end in the showcase app and may still change before 1.0."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "text": "This recipe gives an app a conversation list and a conversation screen. People message each other one to one or in groups, with photos and files, delivery and read receipts, typing and unread badges. Messages sent offline wait in an outbox and go out in order when the phone is back online."
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "It runs in the "
+                        },
+                        {
+                            "text": "showcase app",
+                            "link": 0
+                        },
+                        {
+                            "text": ", under Plugins > Chat, where "
+                        },
+                        {
+                            "text": "ChatRecipeTest",
+                            "link": 1,
+                            "code": true
+                        },
+                        {
+                            "text": " exercises it."
+                        }
+                    ]
+                }
+            ]
+        },
+        "the-pieces": {
+            "title": "The pieces",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Chat is three free, MIT-licensed packages on top of Firstlight's "
+                        },
+                        {
+                            "text": "Chat",
+                            "link": 2
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "Chat Composer",
+                            "link": 3
+                        },
+                        {
+                            "text": " controls:"
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "firstlightui/chat",
+                                "link": 4,
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Runs on",
+                            "text": "The phone"
+                        },
+                        {
+                            "label": "Does",
+                            "text": "Keeps an offline cache of conversations, sends through the outbox, syncs, and fills the controls."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "firstlightui/chat-server",
+                                "link": 5,
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Runs on",
+                            "text": "Your Laravel backend"
+                        },
+                        {
+                            "label": "Does",
+                            "text": "Stores conversations, messages, cursors and private attachments, broadcasts changes and hands new messages to your push notifier."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "firstlightui/chat-protocol",
+                                "link": 6,
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Runs on",
+                            "text": "Both"
+                        },
+                        {
+                            "label": "Does",
+                            "text": "The wire format the two share."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "text": "The controls work on their own too: any PHP that produces messages can publish them."
+                }
+            ]
+        },
+        "1-add-the-server-to-your-backend": {
+            "title": "1. Add the server to your backend",
+            "blocks": [
+                {
+                    "type": "code",
+                    "language": "bash",
+                    "text": "composer require \"firstlightui/chat-server:^1.0@beta\"\nphp artisan migrate"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Routes live under "
+                        },
+                        {
+                            "text": "/api/chat",
+                            "code": true
+                        },
+                        {
+                            "text": " behind "
+                        },
+                        {
+                            "text": "auth:sanctum",
+                            "code": true
+                        },
+                        {
+                            "text": ". Your app decides who can talk to whom, so it creates conversations:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "use FirstlightUI\\ChatServer\\Facades\\Chat;\n\n$direct = Chat::direct($jo, $sam);\n$group = Chat::group('Dinner', [$jo, $sam]);"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Push stays with your provider. After each message the server calls a "
+                        },
+                        {
+                            "text": "ChatNotifier",
+                            "code": true
+                        },
+                        {
+                            "text": " with every other member and their unread total; the default sends a Laravel notification through the channels you configure."
+                        }
+                    ]
+                }
+            ]
+        },
+        "2-add-the-plugin-to-the-app": {
+            "title": "2. Add the plugin to the app",
+            "blocks": [
+                {
+                    "type": "code",
+                    "language": "bash",
+                    "text": "composer require \"firstlightui/chat:^1.0@beta\"\nphp artisan native:plugin:register firstlightui/chat"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Set "
+                        },
+                        {
+                            "text": "CHAT_SERVER_URL",
+                            "code": true
+                        },
+                        {
+                            "text": " to your backend, then tell the plugin who is signed in:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "use FirstlightUI\\Chat\\Facades\\Chat;\nuse Native\\Mobile\\Facades\\SecureStorage;\n\nChat::authenticateUsing(fn () => SecureStorage::get('api_token'));\nChat::identifyUsing(fn () => SecureStorage::get('user_id'));"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Call "
+                        },
+                        {
+                            "text": "Chat::forget()",
+                            "code": true
+                        },
+                        {
+                            "text": " on sign-out to clear the cache on the phone."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "For real-time messages, receipts and typing, also configure "
+                        },
+                        {
+                            "text": "Vibe",
+                            "link": 7
+                        },
+                        {
+                            "text": ". Without it, an open conversation syncs every 5 seconds, the list every 10, and nobody sees typing."
+                        }
+                    ]
+                }
+            ]
+        },
+        "3-build-the-conversation-screen": {
+            "title": "3. Build the conversation screen",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The "
+                        },
+                        {
+                            "text": "ShowsChat",
+                            "code": true
+                        },
+                        {
+                            "text": " concern loads one conversation and handles every event the controls send:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "use FirstlightUI\\Chat\\Concerns\\ShowsChat;\nuse FirstlightUI\\NativeComponent;\n\nclass Conversation extends NativeComponent\n{\n    use ShowsChat;\n\n    public function mount(string $conversation): void\n    {\n        $this->openChat($conversation);\n    }\n\n    public function render()\n    {\n        return view('native.conversation');\n    }\n}"
+                },
+                {
+                    "type": "code",
+                    "language": "blade",
+                    "text": "<native:column class=\"w-full flex-1\">\n    <firstlight:chat\n        class=\"w-full flex-1\"\n        :messages=\"$chatMessages\"\n        me=\"{{ $chatMe }}\"\n        :typing=\"$chatTyping\"\n        :has-older=\"$chatHasOlder\"\n        @read=\"chatRead\"\n        @retry=\"chatRetry\"\n        @loadOlder=\"chatLoadOlder\"\n        @openAttachment=\"chatOpenAttachment\"\n        label=\"Chat with {{ $chatTitle }}\"\n    />\n\n    <native:bottom-bar>\n        <firstlight:chat-composer\n            native:model.debounce.300ms=\"chatDraft\"\n            :attachments=\"$chatPending\"\n            attach=\"photos,camera,files\"\n            placeholder=\"Message\"\n            @send=\"chatSend\"\n            @attach=\"chatAttach\"\n            @removeAttachment=\"chatRemoveAttachment\"\n            @typing=\"chatTyped\"\n            label=\"Message to {{ $chatTitle }}\"\n        />\n    </native:bottom-bar>\n</native:column>"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The "
+                        },
+                        {
+                            "text": "ListsConversations",
+                            "code": true
+                        },
+                        {
+                            "text": " concern does the same for the conversation list: call "
+                        },
+                        {
+                            "text": "listConversations()",
+                            "code": true
+                        },
+                        {
+                            "text": " in "
+                        },
+                        {
+                            "text": "mount()",
+                            "code": true
+                        },
+                        {
+                            "text": ", render "
+                        },
+                        {
+                            "text": "$chatConversations",
+                            "code": true
+                        },
+                        {
+                            "text": " with List Item, and use "
+                        },
+                        {
+                            "text": "$chatTotalUnread",
+                            "code": true
+                        },
+                        {
+                            "text": " for a tab badge."
+                        }
+                    ]
+                }
+            ]
+        },
+        "what-to-expect": {
+            "title": "What to expect",
+            "blocks": [
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "text": "Screens read only the cache on the phone, so they open at once, even offline. Network calls run in the background."
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "text": "A message the server refuses is marked failed, and Try again sends it again."
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "text": "Long conversations open at the newest page and load older history as the reader scrolls."
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "text": "Replying from a notification on iOS is planned and not in the beta."
+                }
+            ]
+        }
+    },
+    "links": [
+        {
+            "label": "showcase app",
+            "url": "https://github.com/firstlightui/showcase"
+        },
+        {
+            "label": "ChatRecipeTest",
+            "url": "https://github.com/firstlightui/showcase/blob/main/tests/Feature/Recipes/ChatRecipeTest.php"
+        },
+        {
+            "label": "Chat",
+            "url": "../components/chat.md"
+        },
+        {
+            "label": "Chat Composer",
+            "url": "../components/chat-composer.md"
+        },
+        {
+            "label": "firstlightui/chat",
+            "url": "https://github.com/firstlightui/chat"
+        },
+        {
+            "label": "firstlightui/chat-server",
+            "url": "https://github.com/firstlightui/chat-server"
+        },
+        {
+            "label": "firstlightui/chat-protocol",
+            "url": "https://github.com/firstlightui/chat-protocol"
+        },
+        {
+            "label": "Vibe",
+            "url": "https://github.com/NativePHP/mobile-vibe"
+        }
+    ]
+}
