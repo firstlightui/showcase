@@ -856,12 +856,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/chat.git",
-                "reference": "b6b5d442ea5c1bcd742c99ab0ba966a2434e0d2b"
+                "reference": "11c6f2704c30ec28ca6dba36ab93c829c8363c72"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/chat/zipball/b6b5d442ea5c1bcd742c99ab0ba966a2434e0d2b",
-                "reference": "b6b5d442ea5c1bcd742c99ab0ba966a2434e0d2b",
+                "url": "https://api.github.com/repos/firstlightui/chat/zipball/11c6f2704c30ec28ca6dba36ab93c829c8363c72",
+                "reference": "11c6f2704c30ec28ca6dba36ab93c829c8363c72",
                 "shasum": ""
             },
             "require": {
@@ -927,7 +927,7 @@
                 "issues": "https://github.com/firstlightui/chat/issues",
                 "source": "https://github.com/firstlightui/chat"
             },
-            "time": "2026-11-28T10:24:56+00:00"
+            "time": "2026-11-28T16:46:04+00:00"
         },
         {
             "name": "firstlightui/chat-protocol",
