@@ -62,14 +62,14 @@
                             "code": true
                         },
                         {
-                            "text": ", free and MIT licensed. It is an alpha: it has been checked on the iOS simulator and the Android emulator, not yet on physical devices or with Siri voice."
+                            "text": ", free and MIT licensed. It has been checked on the iOS simulator and the Android emulator, and with Siri on an iPhone."
                         }
                     ]
                 },
                 {
                     "type": "code",
                     "language": "bash",
-                    "text": "composer require \"firstlightui/app-shortcuts:^1.0@alpha\"\nphp artisan native:plugin:register firstlightui/app-shortcuts\nphp artisan vendor:publish --tag=app-shortcuts-config"
+                    "text": "composer require firstlightui/app-shortcuts:^1.0\nphp artisan native:plugin:register firstlightui/app-shortcuts\nphp artisan vendor:publish --tag=app-shortcuts-config"
                 },
                 {
                     "type": "text",

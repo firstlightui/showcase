@@ -1238,16 +1238,16 @@
         },
         {
             "name": "firstlightui/nativephp",
-            "version": "v1.3.0-beta2",
+            "version": "v1.3.0-beta3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/nativephp.git",
-                "reference": "4afd80b99d7098531b6d14710e8f49c45743f8e6"
+                "reference": "072a2d0e5feb88ab34b31c26b4d9723a004d418f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/nativephp/zipball/4afd80b99d7098531b6d14710e8f49c45743f8e6",
-                "reference": "4afd80b99d7098531b6d14710e8f49c45743f8e6",
+                "url": "https://api.github.com/repos/firstlightui/nativephp/zipball/072a2d0e5feb88ab34b31c26b4d9723a004d418f",
+                "reference": "072a2d0e5feb88ab34b31c26b4d9723a004d418f",
                 "shasum": ""
             },
             "require": {
@@ -1308,8 +1308,8 @@
                 "issues": "https://github.com/firstlightui/nativephp/issues",
                 "source": "https://github.com/firstlightui/nativephp"
             },
-            "time": "2026-11-28T20:26:14+00:00",
-            "published-time": "2026-11-28T20:26:19+00:00"
+            "time": "2026-11-28T22:39:35+00:00",
+            "published-time": "2026-11-28T22:39:41+00:00"
         },
         {
             "name": "fruitcake/php-cors",
