@@ -26,7 +26,7 @@
     "require": {
         "php": "^8.4",
         "firstlightui/app-guard": "^1.0",
-        "firstlightui/app-shortcuts": "^1.0@alpha",
+        "firstlightui/app-shortcuts": "^1.0",
         "firstlightui/chat": "^1.0@beta",
         "firstlightui/chat-server": "^1.0@beta",
         "firstlightui/custom-tabs": "^1.0",

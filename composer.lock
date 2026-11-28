@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2460994f794c033e1b0ff10259a756e3",
+    "content-hash": "e72a6a1d47328d3bb4c38c35fc8fb249",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -800,20 +800,20 @@
         },
         {
             "name": "firstlightui/app-shortcuts",
-            "version": "v1.0.0-alpha1",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/app-shortcuts.git",
-                "reference": "6dcb6927e3f24a2e3ce445cfb9d8e8cce3676c3b"
+                "reference": "51bbd9439392f63a5e3e6a3651b957d26c0d0a88"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/app-shortcuts/zipball/6dcb6927e3f24a2e3ce445cfb9d8e8cce3676c3b",
-                "reference": "6dcb6927e3f24a2e3ce445cfb9d8e8cce3676c3b",
+                "url": "https://api.github.com/repos/firstlightui/app-shortcuts/zipball/51bbd9439392f63a5e3e6a3651b957d26c0d0a88",
+                "reference": "51bbd9439392f63a5e3e6a3651b957d26c0d0a88",
                 "shasum": ""
             },
             "require": {
-                "nativephp/mobile": "^4.7",
+                "nativephp/mobile": "^4.9",
                 "php": "^8.4"
             },
             "require-dev": {
@@ -845,10 +845,10 @@
             "description": "Open a screen or run a PHP action of your NativePHP app from Siri, Spotlight, the Shortcuts app and the app icon on iOS, and from launcher shortcuts on Android.",
             "support": {
                 "issues": "https://github.com/firstlightui/app-shortcuts/issues",
-                "source": "https://github.com/firstlightui/app-shortcuts/tree/v1.0.0-alpha1"
+                "source": "https://github.com/firstlightui/app-shortcuts/tree/v1.0.0"
             },
-            "time": "2026-11-16T03:32:18+00:00",
-            "published-time": "2026-11-16T03:50:43+00:00"
+            "time": "2026-11-28T22:05:09+00:00",
+            "published-time": "2026-11-28T22:27:33+00:00"
         },
         {
             "name": "firstlightui/chat",
@@ -11517,7 +11517,6 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "firstlightui/app-shortcuts": 15,
         "firstlightui/chat": 10,
         "firstlightui/chat-server": 10
     },
