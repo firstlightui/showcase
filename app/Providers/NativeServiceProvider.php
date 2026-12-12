@@ -16,6 +16,7 @@ use FirstlightUI\Events\FeedbackActionPressed;
 use FirstlightUI\Events\FeedbackDismissed;
 use FirstlightUI\Facades\Connectivity;
 use FirstlightUI\FirstlightServiceProvider;
+use FirstlightUI\LiveActivities\LiveActivitiesServiceProvider;
 use FirstlightUI\LocalAI\LocalAIServiceProvider;
 use FirstlightUI\LocalOcr\LocalOcrServiceProvider;
 use Illuminate\Support\Facades\Event;
@@ -83,6 +84,7 @@ class NativeServiceProvider extends ServiceProvider
             AppShortcutsServiceProvider::class,
             LocalOcrServiceProvider::class,
             LocalAIServiceProvider::class,
+            LiveActivitiesServiceProvider::class,
         ];
     }
 }

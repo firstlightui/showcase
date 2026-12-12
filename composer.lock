@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e72a6a1d47328d3bb4c38c35fc8fb249",
+    "content-hash": "fc3e572c440d6d988a992ccd48cb6e0d",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1106,6 +1106,61 @@
                 "issues": "https://github.com/firstlightui/custom-tabs/issues"
             },
             "time": "2026-11-28T04:46:44+00:00"
+        },
+        {
+            "name": "firstlightui/live-activities",
+            "version": "v1.0.0-beta2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/firstlightui/live-activities.git",
+                "reference": "4ce6475ed341ad7724f43aa8752bbd1083283e54"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/firstlightui/live-activities/zipball/4ce6475ed341ad7724f43aa8752bbd1083283e54",
+                "reference": "4ce6475ed341ad7724f43aa8752bbd1083283e54",
+                "shasum": ""
+            },
+            "require": {
+                "nativephp/mobile": "^4.9",
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.13",
+                "laravel/pint": "^1.27",
+                "orchestra/testbench": "^11.0",
+                "pestphp/pest": "^5.0"
+            },
+            "type": "nativephp-plugin",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "LiveActivities": "FirstlightUI\\LiveActivities\\Facades\\LiveActivities"
+                    },
+                    "providers": [
+                        "FirstlightUI\\LiveActivities\\LiveActivitiesServiceProvider"
+                    ]
+                },
+                "nativephp": {
+                    "manifest": "nativephp.json"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "FirstlightUI\\LiveActivities\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Live Activities on iOS and Live Updates on Android for NativePHP Mobile, with lock-screen privacy, buttons that run PHP while the app is closed, and push tokens.",
+            "support": {
+                "issues": "https://github.com/firstlightui/live-activities/issues",
+                "source": "https://github.com/firstlightui/live-activities/tree/v1.0.0-beta2"
+            },
+            "time": "2026-12-12T12:17:59+00:00",
+            "published-time": "2026-12-12T12:34:28+00:00"
         },
         {
             "name": "firstlightui/local-ai",
@@ -11518,7 +11573,8 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "firstlightui/chat": 10,
-        "firstlightui/chat-server": 10
+        "firstlightui/chat-server": 10,
+        "firstlightui/live-activities": 10
     },
     "prefer-stable": true,
     "prefer-lowest": false,

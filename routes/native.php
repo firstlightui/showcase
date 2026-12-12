@@ -106,6 +106,8 @@ use App\NativeComponents\TransientFeedbackDestination;
 use App\NativeComponents\TransientFeedbackShowcase;
 use App\NativeComponents\ValidationShowcase;
 use App\NativeComponents\VaultScreen;
+use App\NativeComponents\VisitScreen;
+use App\NativeComponents\WaitingRoomScreen;
 use Illuminate\Support\Facades\Route;
 
 // Tab roots. Gallery owns '/', so it must stay the first tab (see ShowcaseLayout).
@@ -504,6 +506,15 @@ Route::native('/chats', ChatsScreen::class)
 
 Route::native('/chats/{conversation}', ChatScreen::class)
     ->name('recipes.chat')
+    ->layout(AppLayout::class);
+
+// The waiting-room Live Activity (firstlightui/live-activities), and the visit it opens.
+Route::native('/waiting-room', WaitingRoomScreen::class)
+    ->name('recipes.waiting-room')
+    ->layout(AppLayout::class);
+
+Route::native('/visit', VisitScreen::class)
+    ->name('recipes.visit')
     ->layout(AppLayout::class);
 
 // The shortcuts in config/app-shortcuts.php, and one added at runtime.

@@ -25,6 +25,17 @@
             @press="openShortcuts"
         />
         <firstlight:list-item
+            headline="Live Activities"
+            supporting="A waiting room on the Lock Screen, Dynamic Island and Android Live Updates"
+            leading-icon="schedule"
+            leading-icon-ios="clock.badge"
+            leading-icon-android="schedule"
+            leading-icon-tone="info"
+            navigates
+            a11y-hint="Opens the waiting-room Live Activity recipe"
+            @press="openWaitingRoom"
+        />
+        <firstlight:list-item
             headline="Customise tabs"
             supporting="Let people reorder the tab bar and move tabs to More"
             leading-icon="tab"
