@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Console\Commands\PackageWithExtensions;
 use FirstlightUI\CustomTabs\Facades\CustomTabs;
 use FirstlightUI\CustomTabs\TabSet;
 use Illuminate\Auth\GenericUser;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Native\Mobile\Commands\PackageCommand;
 use Native\Mobile\Edge\Layouts\Builders\Tab;
 
 class AppServiceProvider extends ServiceProvider
@@ -14,7 +16,11 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Register any application services.
      */
-    public function register(): void {}
+    public function register(): void
+    {
+        // Keeps the lock screen extensions' App Group entitlement in App Store exports.
+        $this->app->bind(PackageCommand::class, PackageWithExtensions::class);
+    }
 
     /**
      * Bootstrap any application services.
