@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fc3e572c440d6d988a992ccd48cb6e0d",
+    "content-hash": "5980deac383dd2ed902ef4104d411037",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1365,6 +1365,61 @@
             },
             "time": "2026-11-28T22:39:35+00:00",
             "published-time": "2026-11-28T22:39:41+00:00"
+        },
+        {
+            "name": "firstlightui/quick-controls",
+            "version": "v1.0.0-beta1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/firstlightui/quick-controls.git",
+                "reference": "aa11901acac55704bbd1e622ecc3ea1f73279390"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/firstlightui/quick-controls/zipball/aa11901acac55704bbd1e622ecc3ea1f73279390",
+                "reference": "aa11901acac55704bbd1e622ecc3ea1f73279390",
+                "shasum": ""
+            },
+            "require": {
+                "nativephp/mobile": "^4.9",
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.13",
+                "laravel/pint": "^1.27",
+                "orchestra/testbench": "^11.0",
+                "pestphp/pest": "^5.0"
+            },
+            "type": "nativephp-plugin",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "QuickControls": "FirstlightUI\\QuickControls\\Facades\\QuickControls"
+                    },
+                    "providers": [
+                        "FirstlightUI\\QuickControls\\QuickControlsServiceProvider"
+                    ]
+                },
+                "nativephp": {
+                    "manifest": "nativephp.json"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "FirstlightUI\\QuickControls\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Control Center controls on iOS and Quick Settings tiles on Android for NativePHP Mobile, with presses that run PHP while the app is closed.",
+            "support": {
+                "issues": "https://github.com/firstlightui/quick-controls/issues",
+                "source": "https://github.com/firstlightui/quick-controls/tree/v1.0.0-beta1"
+            },
+            "time": "2026-12-12T13:12:59+00:00",
+            "published-time": "2026-12-12T13:14:54+00:00"
         },
         {
             "name": "fruitcake/php-cors",
@@ -11574,7 +11629,8 @@
     "stability-flags": {
         "firstlightui/chat": 10,
         "firstlightui/chat-server": 10,
-        "firstlightui/live-activities": 10
+        "firstlightui/live-activities": 10,
+        "firstlightui/quick-controls": 10
     },
     "prefer-stable": true,
     "prefer-lowest": false,

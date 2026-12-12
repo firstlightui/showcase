@@ -25,6 +25,11 @@ class PluginsScreen extends ShowcaseScreen
         $this->navigate('/waiting-room');
     }
 
+    public function openQuickControls(): void
+    {
+        $this->navigate('/quick-controls');
+    }
+
     public function openCustomTabs(): void
     {
         $this->navigate('/tabs/home');

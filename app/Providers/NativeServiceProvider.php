@@ -19,6 +19,7 @@ use FirstlightUI\FirstlightServiceProvider;
 use FirstlightUI\LiveActivities\LiveActivitiesServiceProvider;
 use FirstlightUI\LocalAI\LocalAIServiceProvider;
 use FirstlightUI\LocalOcr\LocalOcrServiceProvider;
+use FirstlightUI\QuickControls\QuickControlsServiceProvider;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Native\Mobile\Providers\BiometricsServiceProvider;
@@ -85,6 +86,7 @@ class NativeServiceProvider extends ServiceProvider
             LocalOcrServiceProvider::class,
             LocalAIServiceProvider::class,
             LiveActivitiesServiceProvider::class,
+            QuickControlsServiceProvider::class,
         ];
     }
 }

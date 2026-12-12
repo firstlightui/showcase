@@ -85,6 +85,7 @@ use App\NativeComponents\PostScreen;
 use App\NativeComponents\PostsScreen;
 use App\NativeComponents\PrivacyScreen;
 use App\NativeComponents\ProgressShowcase;
+use App\NativeComponents\QuickControlsScreen;
 use App\NativeComponents\RecipesScreen;
 use App\NativeComponents\ScanScreen;
 use App\NativeComponents\SearchFieldShowcase;
@@ -515,6 +516,11 @@ Route::native('/waiting-room', WaitingRoomScreen::class)
 
 Route::native('/visit', VisitScreen::class)
     ->name('recipes.visit')
+    ->layout(AppLayout::class);
+
+// The Control Center controls and Quick Settings tiles in config/quick-controls.php.
+Route::native('/quick-controls', QuickControlsScreen::class)
+    ->name('recipes.quick-controls')
     ->layout(AppLayout::class);
 
 // The shortcuts in config/app-shortcuts.php, and one added at runtime.

@@ -36,6 +36,17 @@
             @press="openWaitingRoom"
         />
         <firstlight:list-item
+            headline="Quick controls"
+            supporting="A clinic's controls in Control Center and Quick Settings"
+            leading-icon="toggle_on"
+            leading-icon-ios="switch.2"
+            leading-icon-android="toggle_on"
+            leading-icon-tone="info"
+            navigates
+            a11y-hint="Opens the quick controls recipe"
+            @press="openQuickControls"
+        />
+        <firstlight:list-item
             headline="Customise tabs"
             supporting="Let people reorder the tab bar and move tabs to More"
             leading-icon="tab"

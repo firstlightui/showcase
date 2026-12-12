@@ -186,6 +186,7 @@ it('opens each plugin recipe from the Plugins tab', function (string $label, str
     ['App lock', '/vault'],
     ['App shortcuts', '/shortcuts'],
     ['Live Activities', '/waiting-room'],
+    ['Quick controls', '/quick-controls'],
     ['Customise tabs', '/tabs/home'],
     ['Chat', '/chats'],
     ['Scan documents', '/scan'],
@@ -208,7 +209,7 @@ it('presents the plugins as app entry points with icons and descriptions', funct
     $screen = Native::visit('/plugins')->assertAccessible();
     $items = showcaseNodesOfType($screen->tree(), 'firstlight.list-item');
 
-    expect(array_column(array_column($items, 'props'), 'headline'))->toBe(['App lock', 'App shortcuts', 'Live Activities', 'Customise tabs', 'Chat', 'Scan documents', 'Ask on-device AI']);
+    expect(array_column(array_column($items, 'props'), 'headline'))->toBe(['App lock', 'App shortcuts', 'Live Activities', 'Quick controls', 'Customise tabs', 'Chat', 'Scan documents', 'Ask on-device AI']);
 
     foreach ($items as $item) {
         expect($item['props']['leading_type'] ?? null)->toBe('icon')
