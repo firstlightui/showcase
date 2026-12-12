@@ -30,6 +30,11 @@ class PluginsScreen extends ShowcaseScreen
         $this->navigate('/quick-controls');
     }
 
+    public function openToday(): void
+    {
+        $this->navigate('/today');
+    }
+
     public function openCustomTabs(): void
     {
         $this->navigate('/tabs/home');

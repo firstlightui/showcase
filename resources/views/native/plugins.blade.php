@@ -47,6 +47,17 @@
             @press="openQuickControls"
         />
         <firstlight:list-item
+            headline="Widgets"
+            supporting="A clinic's Today widget on the Home Screen and Lock Screen"
+            leading-icon="widgets"
+            leading-icon-ios="square.grid.2x2"
+            leading-icon-android="widgets"
+            leading-icon-tone="info"
+            navigates
+            a11y-hint="Opens the Today widget recipe"
+            @press="openToday"
+        />
+        <firstlight:list-item
             headline="Customise tabs"
             supporting="Let people reorder the tab bar and move tabs to More"
             leading-icon="tab"

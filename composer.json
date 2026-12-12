@@ -35,6 +35,7 @@
         "firstlightui/local-ocr": "^1.0",
         "firstlightui/nativephp": "^1.3.0-beta2",
         "firstlightui/quick-controls": "^1.0@beta",
+        "firstlightui/widgets": "^1.0@beta",
         "laravel/framework": "^13.8",
         "laravel/tinker": "^3.0",
         "nativephp/mobile": "^4.9.0",

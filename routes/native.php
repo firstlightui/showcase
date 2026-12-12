@@ -102,6 +102,7 @@ use App\NativeComponents\TabsShowcase;
 use App\NativeComponents\TextAreaShowcase;
 use App\NativeComponents\TextFieldShowcase;
 use App\NativeComponents\TimePickerShowcase;
+use App\NativeComponents\TodayScreen;
 use App\NativeComponents\ToolbarShowcase;
 use App\NativeComponents\TransientFeedbackDestination;
 use App\NativeComponents\TransientFeedbackShowcase;
@@ -521,6 +522,11 @@ Route::native('/visit', VisitScreen::class)
 // The Control Center controls and Quick Settings tiles in config/quick-controls.php.
 Route::native('/quick-controls', QuickControlsScreen::class)
     ->name('recipes.quick-controls')
+    ->layout(AppLayout::class);
+
+// The Today widget in config/widgets.php; tapping the widget opens it.
+Route::native('/today', TodayScreen::class)
+    ->name('recipes.today')
     ->layout(AppLayout::class);
 
 // The shortcuts in config/app-shortcuts.php, and one added at runtime.

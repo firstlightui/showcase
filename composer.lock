@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5980deac383dd2ed902ef4104d411037",
+    "content-hash": "416b54dd5749305b2082debee82b5518",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1420,6 +1420,61 @@
             },
             "time": "2026-12-12T13:12:59+00:00",
             "published-time": "2026-12-12T13:14:54+00:00"
+        },
+        {
+            "name": "firstlightui/widgets",
+            "version": "v1.0.0-beta1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/firstlightui/widgets.git",
+                "reference": "ce7412f18103497f425fa5e825ec79d58bfc4bd2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/firstlightui/widgets/zipball/ce7412f18103497f425fa5e825ec79d58bfc4bd2",
+                "reference": "ce7412f18103497f425fa5e825ec79d58bfc4bd2",
+                "shasum": ""
+            },
+            "require": {
+                "nativephp/mobile": "^4.9",
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.13",
+                "laravel/pint": "^1.27",
+                "orchestra/testbench": "^11.0",
+                "pestphp/pest": "^5.0"
+            },
+            "type": "nativephp-plugin",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "Widgets": "FirstlightUI\\Widgets\\Facades\\Widgets"
+                    },
+                    "providers": [
+                        "FirstlightUI\\Widgets\\WidgetsServiceProvider"
+                    ]
+                },
+                "nativephp": {
+                    "manifest": "nativephp.json"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "FirstlightUI\\Widgets\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Home Screen and Lock Screen widgets on iOS and home-screen widgets on Android for NativePHP Mobile, with lock-screen privacy and buttons that run PHP while the app is closed.",
+            "support": {
+                "issues": "https://github.com/firstlightui/widgets/issues",
+                "source": "https://github.com/firstlightui/widgets/tree/v1.0.0-beta1"
+            },
+            "time": "2026-12-12T14:37:57+00:00",
+            "published-time": "2026-12-12T14:39:11+00:00"
         },
         {
             "name": "fruitcake/php-cors",
@@ -11630,7 +11685,8 @@
         "firstlightui/chat": 10,
         "firstlightui/chat-server": 10,
         "firstlightui/live-activities": 10,
-        "firstlightui/quick-controls": 10
+        "firstlightui/quick-controls": 10,
+        "firstlightui/widgets": 10
     },
     "prefer-stable": true,
     "prefer-lowest": false,
