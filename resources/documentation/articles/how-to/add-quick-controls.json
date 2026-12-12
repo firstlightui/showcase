@@ -1,0 +1,846 @@
+{
+    "id": "how-to/add-quick-controls",
+    "title": "Add Control Center controls and Quick Settings tiles",
+    "description": "Recipe for Control Center controls on iOS and Quick Settings tiles on Android that run PHP when pressed, even when the app is closed.",
+    "group": "Guides",
+    "anchors": {
+        "add-control-center-controls-and-quick-settings-tiles": "overview",
+        "before-you-start": "before-you-start",
+        "where-controls-appear": "where-controls-appear",
+        "1-declare-the-controls": "1-declare-the-controls",
+        "2-handle-a-press": "2-handle-a-press",
+        "3-record-when-it-was-pressed": "3-record-when-it-was-pressed",
+        "4-change-a-control-from-the-app": "4-change-a-control-from-the-app",
+        "5-update-a-control-from-your-server": "5-update-a-control-from-your-server",
+        "6-sign-ios-release-builds": "6-sign-ios-release-builds",
+        "rules-to-keep": "rules-to-keep"
+    },
+    "chapters": {
+        "overview": {
+            "title": "Overview",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "This recipe lets people control the app from outside it. A clinic can switch itself open or closed from Control Center on iOS or Quick Settings on Android, and start a visit with one press. Each press runs PHP, even when the app is closed."
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "This recipe runs in the "
+                        },
+                        {
+                            "text": "showcase app",
+                            "link": 0
+                        },
+                        {
+                            "text": ", in "
+                        },
+                        {
+                            "text": "QuickControlsScreen",
+                            "link": 1,
+                            "code": true
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "config/quick-controls.php",
+                            "code": true
+                        },
+                        {
+                            "text": "."
+                        }
+                    ]
+                }
+            ]
+        },
+        "before-you-start": {
+            "title": "Before you start",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The recipe uses "
+                        },
+                        {
+                            "text": "firstlightui/quick-controls",
+                            "link": 2,
+                            "code": true
+                        },
+                        {
+                            "text": ", free and MIT licensed. It has been checked on the iOS 27 simulator, the Android 17 emulator, and a physical iPhone and Android phone in signed TestFlight and Google Play builds of Firstlight Showcase 1.3.1. That includes presses that ran PHP in the background with the app closed."
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "bash",
+                    "text": "composer require firstlightui/quick-controls\nphp artisan native:plugin:register firstlightui/quick-controls\nphp artisan vendor:publish --tag=quick-controls-config"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "It needs PHP 8.4 or later, "
+                        },
+                        {
+                            "text": "nativephp/mobile",
+                            "code": true
+                        },
+                        {
+                            "text": " 4.9 or later, iOS 18 or later and Android 8 (API 26) or later."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "There is nothing to add to Xcode or "
+                        },
+                        {
+                            "text": "AndroidManifest.xml",
+                            "code": true
+                        },
+                        {
+                            "text": ". On every "
+                        },
+                        {
+                            "text": "native:run",
+                            "code": true
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "native:build",
+                            "code": true
+                        },
+                        {
+                            "text": ", the plugin adds a WidgetKit extension with one control per entry on iOS, and one Quick Settings tile per entry on Android."
+                        }
+                    ]
+                }
+            ]
+        },
+        "where-controls-appear": {
+            "title": "Where controls appear",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "Where people add them"
+                    },
+                    "items": [
+                        {
+                            "label": "iOS",
+                            "text": "Control Center"
+                        },
+                        {
+                            "label": "Android",
+                            "text": "The Quick Settings panel"
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "Pressed with the app closed"
+                    },
+                    "items": [
+                        {
+                            "label": "iOS",
+                            "text": "iOS starts the app in the background, PHP runs the action, and the control shows the state it returns"
+                        },
+                        {
+                            "label": "Android",
+                            "text": "Android starts the app's PHP in the background, runs the action, and the tile shows the state it returns"
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "Pressed on a locked phone"
+                    },
+                    "items": [
+                        {
+                            "label": "iOS",
+                            "runs": [
+                                {
+                                    "text": "Runs straight away, or asks for the passcode first with "
+                                },
+                                {
+                                    "text": "unlock",
+                                    "code": true
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Android",
+                            "runs": [
+                                {
+                                    "text": "Runs straight away, or asks for the passcode first with "
+                                },
+                                {
+                                    "text": "unlock",
+                                    "code": true
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "Added while the app runs"
+                    },
+                    "items": [
+                        {
+                            "label": "iOS",
+                            "text": "Not possible"
+                        },
+                        {
+                            "label": "Android",
+                            "text": "Not possible"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "text": "iOS also lets people put the same controls on the Lock Screen and the Action button. The plugin adds nothing for that, and it hasn't been checked."
+                }
+            ]
+        },
+        "1-declare-the-controls": {
+            "title": "1. Declare the controls",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "Each control has a stable id, a type, a title, and an action class:"
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "// config/quick-controls.php\n'controls' => [\n    'clinic.open' => [\n        'type' => 'toggle',\n        'title' => 'Clinic open',\n        'action' => App\\Actions\\ToggleClinic::class,\n        'icon' => 'door.left.hand.open',\n        'android_icon' => 'power',\n        'unlock' => true,\n    ],\n    'visits.start' => [\n        'type' => 'button',\n        'title' => 'Start visit',\n        'action' => App\\Actions\\StartVisit::class,\n        'icon' => 'stethoscope',\n        'android_icon' => 'play',\n    ],\n],"
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "The array key"
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "The id: lowercase letters and digits, joined by dots or hyphens."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "type",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "runs": [
+                                {
+                                    "text": "toggle",
+                                    "code": true
+                                },
+                                {
+                                    "text": ", which is on or off, or "
+                                },
+                                {
+                                    "text": "button",
+                                    "code": true
+                                },
+                                {
+                                    "text": ", which runs an action. Defaults to "
+                                },
+                                {
+                                    "text": "button",
+                                    "code": true
+                                },
+                                {
+                                    "text": "."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "title",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "The name people see when they add the control. 1 to 40 characters."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "action",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "The invokable class that runs on a press."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "icon",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "An SF Symbol for iOS."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "android_icon",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "runs": [
+                                {
+                                    "text": "One of "
+                                },
+                                {
+                                    "text": "power",
+                                    "code": true
+                                },
+                                {
+                                    "text": ", "
+                                },
+                                {
+                                    "text": "schedule",
+                                    "code": true
+                                },
+                                {
+                                    "text": ", "
+                                },
+                                {
+                                    "text": "play",
+                                    "code": true
+                                },
+                                {
+                                    "text": " or "
+                                },
+                                {
+                                    "text": "check",
+                                    "code": true
+                                },
+                                {
+                                    "text": ". Defaults to "
+                                },
+                                {
+                                    "text": "power",
+                                    "code": true
+                                },
+                                {
+                                    "text": "."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "unlock",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "runs": [
+                                {
+                                    "text": "Optional, default "
+                                },
+                                {
+                                    "text": "false",
+                                    "code": true
+                                },
+                                {
+                                    "text": ". Asks for the passcode before a press on a locked phone runs."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Controls are compiled into the app, so a change takes effect on the next build. You can declare up to five. A control that breaks a rule, such as an unknown "
+                        },
+                        {
+                            "text": "android_icon",
+                            "code": true
+                        },
+                        {
+                            "text": " or a sixth control, throws with a message."
+                        }
+                    ]
+                }
+            ]
+        },
+        "2-handle-a-press": {
+            "title": "2. Handle a press",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The action receives a "
+                        },
+                        {
+                            "text": "ControlPress",
+                            "code": true
+                        },
+                        {
+                            "text": " and returns the "
+                        },
+                        {
+                            "text": "ControlState",
+                            "code": true
+                        },
+                        {
+                            "text": " the control shows next. For a toggle, "
+                        },
+                        {
+                            "text": "$press->on",
+                            "code": true
+                        },
+                        {
+                            "text": " is the value the person switched it to. For a button, it is null."
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "<?php\n\nnamespace App\\Actions;\n\nuse FirstlightUI\\QuickControls\\ControlPress;\nuse FirstlightUI\\QuickControls\\ControlState;\n\nfinal class ToggleClinic\n{\n    public function __invoke(ControlPress $press): ControlState\n    {\n        cache()->forever('quick-controls.clinic-open', (bool) $press->on);\n\n        return new ControlState((bool) $press->on, $press->on ? 'Taking patients' : 'Closed');\n    }\n}"
+                },
+                {
+                    "type": "text",
+                    "text": "The second argument is the status line under the title, up to 40 characters. A toggle shows the switched value at once, and the returned state replaces it when the action finishes. An action that returns nothing leaves a toggle at the value the person chose."
+                },
+                {
+                    "type": "text",
+                    "text": "The class is resolved from the container, so its constructor can ask for dependencies. It runs in the app's PHP, in the background when the app is closed, so keep it short. A real app would tell its server here."
+                }
+            ]
+        },
+        "3-record-when-it-was-pressed": {
+            "title": "3. Record when it was pressed",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "When PHP can't start at the time of the press, the press is queued. It runs when the first screen of the next launch mounts, or when the app next comes forward. Then "
+                        },
+                        {
+                            "text": "$press->queued",
+                            "code": true
+                        },
+                        {
+                            "text": " is true, and "
+                        },
+                        {
+                            "text": "$press->pressedAt",
+                            "code": true
+                        },
+                        {
+                            "text": " is when the person pressed the control."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "So record "
+                        },
+                        {
+                            "text": "pressedAt",
+                            "code": true
+                        },
+                        {
+                            "text": ", rather than the time the action runs:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "<?php\n\nnamespace App\\Actions;\n\nuse FirstlightUI\\QuickControls\\ControlPress;\nuse FirstlightUI\\QuickControls\\ControlState;\n\nfinal class StartVisit\n{\n    public function __invoke(ControlPress $press): ControlState\n    {\n        cache()->forever('quick-controls.visit-started-at', $press->pressedAt->toIso8601String());\n\n        return new ControlState(status: 'Started '.$press->pressedAt->format('H:i'));\n    }\n}"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Format times in the person's timezone. The app's "
+                        },
+                        {
+                            "text": "app.timezone",
+                            "code": true
+                        },
+                        {
+                            "text": " is usually UTC. A class that throws is reported through Laravel's exception handler."
+                        }
+                    ]
+                }
+            ]
+        },
+        "4-change-a-control-from-the-app": {
+            "title": "4. Change a control from the app",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "When something in the app changes what a control shows, set its state:"
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "use FirstlightUI\\QuickControls\\ControlState;\nuse FirstlightUI\\QuickControls\\Facades\\QuickControls;\n\nQuickControls::set('clinic.open', ControlState::on('Taking patients'));\n\nQuickControls::state('clinic.open'); // what the control shows now"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "set()",
+                            "code": true
+                        },
+                        {
+                            "text": " returns "
+                        },
+                        {
+                            "text": "false",
+                            "code": true
+                        },
+                        {
+                            "text": " without a native build, and "
+                        },
+                        {
+                            "text": "state()",
+                            "code": true
+                        },
+                        {
+                            "text": " returns null. Showcase uses that to warn on the screen:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "QuickControls::set('clinic.open', new ControlState($open, $open ? 'Taking patients' : 'Closed'))\n    ? Feedback::success($open ? 'Clinic open' : 'Clinic closed')->send()\n    : Feedback::warning('Quick controls need a native build')->send();"
+                }
+            ]
+        },
+        "5-update-a-control-from-your-server": {
+            "title": "5. Update a control from your server",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "ControlPush::message()",
+                            "code": true
+                        },
+                        {
+                            "text": " builds a Firebase Cloud Messaging data message that sets a control's state:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "use FirstlightUI\\QuickControls\\ControlPush;\nuse FirstlightUI\\QuickControls\\ControlState;\n\n$message = ControlPush::message('clinic.open', ControlState::off('Closed by reception'));\n\n// Send ['message' => $message + ['token' => $fcmToken]] to the FCM v1 API."
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The phone needs an FCM push plugin that dispatches data messages in the app's PHP, such as "
+                        },
+                        {
+                            "text": "nativephp/mobile-firebase",
+                            "link": 3,
+                            "code": true
+                        },
+                        {
+                            "text": ". Nothing appears in the notification shade. iOS delivers background pushes when it judges best, and not at all after the person force-quits the app, so an update can arrive late. This path has not been tested end to end with a real server."
+                        }
+                    ]
+                }
+            ]
+        },
+        "6-sign-ios-release-builds": {
+            "title": "6. Sign iOS release builds",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The extension is an app of its own inside yours, with the bundle ID "
+                        },
+                        {
+                            "text": "<app id>.quickcontrols",
+                            "code": true
+                        },
+                        {
+                            "text": ". Both share the App Group "
+                        },
+                        {
+                            "text": "group.<app id>",
+                            "code": true
+                        },
+                        {
+                            "text": ", where control state lives. Simulator and development builds sign automatically."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "text": "A release build needs the App Group assigned to both identifiers, and an App Store provisioning profile for the extension. Name it in the build environment:"
+                },
+                {
+                    "type": "code",
+                    "language": "dotenv",
+                    "text": "QUICK_CONTROLS_IOS_PROVISIONING_PROFILE=\"<extension profile name>\""
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "NativePHP Mobile 4.9 can't yet export an App Store build that keeps an extension's entitlements. Support is in review in "
+                        },
+                        {
+                            "text": "NativePHP/mobile-air#696",
+                            "link": 4
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "#794",
+                            "link": 5
+                        },
+                        {
+                            "text": ". Until then, bind a "
+                        },
+                        {
+                            "text": "native:package",
+                            "code": true
+                        },
+                        {
+                            "text": " command that exports through Xcode, as Showcase does with "
+                        },
+                        {
+                            "text": "PackageWithExtensions",
+                            "link": 6,
+                            "code": true
+                        },
+                        {
+                            "text": ":"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "// app/Providers/AppServiceProvider.php\n$this->app->bind(PackageCommand::class, PackageWithExtensions::class);"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "On Bifrost, install the extension profiles into "
+                        },
+                        {
+                            "text": "~/Library/Developer/Xcode/UserData/Provisioning Profiles",
+                            "code": true
+                        },
+                        {
+                            "text": " with a custom build command, as "
+                        },
+                        {
+                            "text": "Share Receiver's README",
+                            "link": 7
+                        },
+                        {
+                            "text": " shows."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The same steps apply to "
+                        },
+                        {
+                            "text": "Live Activities",
+                            "link": 8
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "widgets",
+                            "link": 9
+                        },
+                        {
+                            "text": ", which use extensions too."
+                        }
+                    ]
+                }
+            ]
+        },
+        "rules-to-keep": {
+            "title": "Rules to keep",
+            "blocks": [
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "text": "Keep titles and status lines generic. They show on a locked phone, so never put a patient's name or other private details in one."
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Turn on "
+                        },
+                        {
+                            "text": "unlock",
+                            "code": true
+                        },
+                        {
+                            "text": " for any control that changes something that matters."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "text": "Never rename a shipped control's id: the control people added stops working."
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Record "
+                        },
+                        {
+                            "text": "pressedAt",
+                            "code": true
+                        },
+                        {
+                            "text": " rather than the time the action runs, because a queued press can run much later."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "text": "Keep actions short, because they run in the background with the app closed."
+                }
+            ]
+        }
+    },
+    "links": [
+        {
+            "label": "showcase app",
+            "url": "https://github.com/firstlightui/showcase"
+        },
+        {
+            "label": "QuickControlsScreen",
+            "url": "https://github.com/firstlightui/showcase/blob/main/app/NativeComponents/QuickControlsScreen.php"
+        },
+        {
+            "label": "firstlightui/quick-controls",
+            "url": "https://github.com/firstlightui/quick-controls"
+        },
+        {
+            "label": "nativephp/mobile-firebase",
+            "url": "https://nativephp.com/plugins/nativephp/mobile-firebase"
+        },
+        {
+            "label": "NativePHP/mobile-air#696",
+            "url": "https://github.com/NativePHP/mobile-air/pull/696"
+        },
+        {
+            "label": "#794",
+            "url": "https://github.com/NativePHP/mobile-air/pull/794"
+        },
+        {
+            "label": "PackageWithExtensions",
+            "url": "https://github.com/firstlightui/showcase/blob/main/app/Console/Commands/PackageWithExtensions.php"
+        },
+        {
+            "label": "Share Receiver's README",
+            "url": "https://github.com/firstlightui/share-receiver#bifrost"
+        },
+        {
+            "label": "Live Activities",
+            "url": "add-live-activities.md"
+        },
+        {
+            "label": "widgets",
+            "url": "add-widgets.md"
+        }
+    ]
+}

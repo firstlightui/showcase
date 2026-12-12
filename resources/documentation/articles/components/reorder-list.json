@@ -557,7 +557,7 @@
                             "code": true
                         },
                         {
-                            "text": ". Each row is one accessibility target that reads its label, its section and position (\"Inbox, Tab bar, 2 of 3\"), and \"Locked\" when locked. Unlocked rows offer Move up, Move down and Move to each other section (to its end). After a move, the new position is announced. Section headers are headings. Rows meet 44-point iOS and 48-dp Android targets and wrap long labels."
+                            "text": ". Each row is one accessibility target that reads its label, its section and position (\"Inbox, Tab bar, 2 of 3\"), and \"Locked\" when locked. Unlocked rows offer Move up, Move down and Move to each other section (to its end); Move up and Move down are not offered past a locked row. On iOS, Move up and Move down are VoiceOver's own edit-mode actions, and the drag handle is a separate \"Reorder\" element. Once PHP publishes the result of a move, the row's place is announced, so a move PHP corrects or refuses is announced where the row really is. Section headers are headings. Rows meet 44-point iOS and 48-dp Android targets and wrap long labels."
                         }
                     ]
                 }
@@ -590,14 +590,14 @@
                     "type": "text",
                     "runs": [
                         {
-                            "text": "iOS uses a SwiftUI "
+                            "text": "iOS uses an inset-grouped "
                         },
                         {
-                            "text": "List",
+                            "text": "UITableView",
                             "code": true
                         },
                         {
-                            "text": " in the inset-grouped style, held in edit mode so rows show the system reorder handles. Rows can be dragged across section headers."
+                            "text": " held in editing mode, one table section per Reorder List section, so rows show the system reorder handles and drop into any place in any section, including the end of one section, the start of the next, and an empty section. When PHP corrects a drop, such as a full tab bar pushing its last tab into More, the rows slide to PHP's order once the drop has settled."
                         }
                     ]
                 },

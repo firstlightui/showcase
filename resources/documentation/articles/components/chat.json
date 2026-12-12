@@ -241,6 +241,78 @@
                     "term": {
                         "runs": [
                             {
+                                "text": "ticks",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Accepted type",
+                            "runs": [
+                                {
+                                    "text": "bool",
+                                    "code": true
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Purpose",
+                            "runs": [
+                                {
+                                    "text": "Draws a delivery tick beside every outgoing message with "
+                                },
+                                {
+                                    "text": "status",
+                                    "code": true
+                                },
+                                {
+                                    "text": " "
+                                },
+                                {
+                                    "text": "sent",
+                                    "code": true
+                                },
+                                {
+                                    "text": ", "
+                                },
+                                {
+                                    "text": "delivered",
+                                    "code": true
+                                },
+                                {
+                                    "text": " or "
+                                },
+                                {
+                                    "text": "read",
+                                    "code": true
+                                },
+                                {
+                                    "text": "; see "
+                                },
+                                {
+                                    "text": "Read receipts",
+                                    "link": 2
+                                },
+                                {
+                                    "text": ". Defaults to "
+                                },
+                                {
+                                    "text": "false",
+                                    "code": true
+                                },
+                                {
+                                    "text": "."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
                                 "text": "actions",
                                 "code": true
                             }
@@ -404,7 +476,7 @@
                                 },
                                 {
                                     "text": "Long chats",
-                                    "link": 2
+                                    "link": 3
                                 },
                                 {
                                     "text": ". All three or none."
@@ -1226,6 +1298,62 @@
                     "depth": 0,
                     "runs": [
                         {
+                            "text": "Ticks.",
+                            "strong": true
+                        },
+                        {
+                            "text": " With "
+                        },
+                        {
+                            "text": "ticks",
+                            "code": true
+                        },
+                        {
+                            "text": ", every outgoing message also shows a tick beside its bubble: one grey tick for "
+                        },
+                        {
+                            "text": "sent",
+                            "code": true
+                        },
+                        {
+                            "text": ", two grey ticks for "
+                        },
+                        {
+                            "text": "delivered",
+                            "code": true
+                        },
+                        {
+                            "text": ", and two in the theme's primary colour for "
+                        },
+                        {
+                            "text": "read",
+                            "code": true
+                        },
+                        {
+                            "text": ". "
+                        },
+                        {
+                            "text": "sending",
+                            "code": true
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "failed",
+                            "code": true
+                        },
+                        {
+                            "text": " messages have no tick and keep their usual presentation."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
                             "text": "Typing",
                             "strong": true
                         },
@@ -1244,11 +1372,11 @@
                             "strong": true
                         },
                         {
-                            "text": " opens the platform menu: Copy for a message with a body, then the message's actions. Destructive actions use the destructive style. Confirm destruction in PHP, for example with "
+                            "text": " anywhere on a bubble, including on an image or file, opens the platform menu: Copy for a message with a body, then the message's actions. A message with neither has no menu. Destructive actions use the destructive style. Confirm destruction in PHP, for example with "
                         },
                         {
                             "text": "Confirmation Dialog",
-                            "link": 3
+                            "link": 4
                         },
                         {
                             "text": "."
@@ -1263,7 +1391,7 @@
                         },
                         {
                             "text": "Localize chrome",
-                            "link": 4
+                            "link": 5
                         },
                         {
                             "text": "."
@@ -1296,6 +1424,61 @@
                             "text": " on the newest outgoing message from your server's read cursors (\"read up to message N\" per member); older messages need neither."
                         }
                     ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "For ticks on every message, as in WhatsApp, add "
+                        },
+                        {
+                            "text": ":ticks=\"true\"",
+                            "code": true
+                        },
+                        {
+                            "text": " and set "
+                        },
+                        {
+                            "text": "status",
+                            "code": true
+                        },
+                        {
+                            "text": " on each outgoing message: "
+                        },
+                        {
+                            "text": "sent",
+                            "code": true
+                        },
+                        {
+                            "text": " once your server has it, "
+                        },
+                        {
+                            "text": "delivered",
+                            "code": true
+                        },
+                        {
+                            "text": " if you track delivery, and "
+                        },
+                        {
+                            "text": "read",
+                            "code": true
+                        },
+                        {
+                            "text": " once everyone in the conversation has read it. The newest outgoing message keeps its status line, including "
+                        },
+                        {
+                            "text": "read-by",
+                            "code": true
+                        },
+                        {
+                            "text": ", under its tick."
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "'status' => $message->readByEveryone() ? 'read' : 'sent',"
                 }
             ]
         },
@@ -1458,7 +1641,18 @@
             "blocks": [
                 {
                     "type": "text",
-                    "text": "Each message reads as one element: \"You\" or the author's name, the body, \"2 photos\" or the file's name and size, the time, and for the newest outgoing message its status. Copy, each authored action, Try again and Open for each attachment are accessibility actions, so nothing needs a long press. When the reader is at the bottom, an arriving message is announced politely; the typing row is announced when it appears. Day separators are headings, and rows outside a window are hidden from assistive technology."
+                    "runs": [
+                        {
+                            "text": "Each message reads as one element: \"You\" or the author's name, the body, \"2 photos\" or the file's name and size, the time, and for the newest outgoing message its status. With "
+                        },
+                        {
+                            "text": "ticks",
+                            "code": true
+                        },
+                        {
+                            "text": ", every other ticked message reads its status too, such as \"Delivered\" or \"Read\". Copy, each authored action, Try again and Open for each attachment are accessibility actions, so nothing needs a long press. When the reader is at the bottom, an arriving message is announced politely; the typing row is announced when it appears. Day separators are headings, and rows outside a window are hidden from assistive technology."
+                        }
+                    ]
                 }
             ]
         },
@@ -1541,7 +1735,7 @@
                         },
                         {
                             "text": "compatibility reference",
-                            "link": 5
+                            "link": 6
                         },
                         {
                             "text": ". The host application must compile both Firstlight-owned native renderers declared by the package manifest."
@@ -1584,6 +1778,10 @@
         {
             "label": "Messages",
             "url": "#messages"
+        },
+        {
+            "label": "Read receipts",
+            "url": "#read-receipts"
         },
         {
             "label": "Long chats",

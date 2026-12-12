@@ -1,0 +1,955 @@
+{
+    "id": "how-to/add-live-activities",
+    "title": "Add Live Activities",
+    "description": "Recipe for a Live Activity on iOS and a Live Update on Android, started, updated and ended from PHP, with a countdown that keeps going and a button that runs PHP while the app is closed.",
+    "group": "Guides",
+    "anchors": {
+        "add-live-activities": "overview",
+        "before-you-start": "before-you-start",
+        "what-works-with-the-app-closed-or-the-phone-locked": "what-works-with-the-app-closed-or-the-phone-locked",
+        "1-describe-the-content": "1-describe-the-content",
+        "2-start-update-and-end-the-activity": "2-start-update-and-end-the-activity",
+        "3-run-php-from-a-button": "3-run-php-from-a-button",
+        "4-update-the-activity-from-your-server": "4-update-the-activity-from-your-server",
+        "5-sign-the-ios-extension-for-release": "5-sign-the-ios-extension-for-release",
+        "rules-to-keep": "rules-to-keep"
+    },
+    "chapters": {
+        "overview": {
+            "title": "Overview",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "This recipe puts a clinic waiting room on the lock screen. A patient checks in and sees \"3 ahead of you\", the doctor and room, and a countdown to their turn. A locked phone hides the doctor's name. A Running late button tells the clinic without opening the app."
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "This recipe runs in the "
+                        },
+                        {
+                            "text": "showcase app",
+                            "link": 0
+                        },
+                        {
+                            "text": ", on the "
+                        },
+                        {
+                            "text": "WaitingRoomScreen",
+                            "link": 1,
+                            "code": true
+                        },
+                        {
+                            "text": " at the "
+                        },
+                        {
+                            "text": "recipes.waiting-room",
+                            "code": true
+                        },
+                        {
+                            "text": " route."
+                        }
+                    ]
+                }
+            ]
+        },
+        "before-you-start": {
+            "title": "Before you start",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The recipe uses "
+                        },
+                        {
+                            "text": "firstlightui/live-activities",
+                            "link": 2,
+                            "code": true
+                        },
+                        {
+                            "text": ", free and MIT licensed. It has been checked on the iOS 27 simulator, the Android 17 emulator, and a physical iPhone and Android phone in signed TestFlight and Google Play builds of Firstlight Showcase 1.3.1."
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "bash",
+                    "text": "composer require firstlightui/live-activities\nphp artisan native:plugin:register firstlightui/live-activities\nphp artisan vendor:publish --tag=live-activities-config"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "It needs PHP 8.4 or later, "
+                        },
+                        {
+                            "text": "nativephp/mobile",
+                            "code": true
+                        },
+                        {
+                            "text": " ^4.9, iOS 18 or later and Android 8 (API 26) or later. On Android 13 and later, the app needs the notification permission before an activity can show."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "There is nothing to add to "
+                        },
+                        {
+                            "text": "Info.plist",
+                            "code": true
+                        },
+                        {
+                            "text": ", "
+                        },
+                        {
+                            "text": "AndroidManifest.xml",
+                            "code": true
+                        },
+                        {
+                            "text": " or Xcode. The plugin's build hook adds the WidgetKit extension that draws the activity on iOS on every "
+                        },
+                        {
+                            "text": "native:run",
+                            "code": true
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "native:build",
+                            "code": true
+                        },
+                        {
+                            "text": ". Its manifest adds the notification permissions and receiver on Android."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Every activity uses the plugin's layout. There is no hook for your own SwiftUI or Android view yet. For home-screen widgets and Control Center controls, see "
+                        },
+                        {
+                            "text": "Add widgets",
+                            "link": 3
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "Add quick controls",
+                            "link": 4
+                        },
+                        {
+                            "text": "."
+                        }
+                    ]
+                }
+            ]
+        },
+        "what-works-with-the-app-closed-or-the-phone-locked": {
+            "title": "What works with the app closed or the phone locked",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "The countdown"
+                    },
+                    "items": [
+                        {
+                            "label": "iOS",
+                            "text": "The system counts down to the end time"
+                        },
+                        {
+                            "label": "Android",
+                            "text": "The system counts down to the end time"
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "A button press"
+                    },
+                    "items": [
+                        {
+                            "label": "iOS",
+                            "text": "Starts the app's PHP in the background and runs the action. Queued for the next launch when PHP can't start"
+                        },
+                        {
+                            "label": "Android",
+                            "text": "The same"
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "A server update"
+                    },
+                    "items": [
+                        {
+                            "label": "iOS",
+                            "text": "iOS redraws the activity from the APNs push. No PHP runs on the phone"
+                        },
+                        {
+                            "label": "Android",
+                            "text": "An FCM push plugin starts the app's PHP in the background, which updates the Live Update"
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "Private details on a locked phone"
+                    },
+                    "items": [
+                        {
+                            "label": "iOS",
+                            "text": "The locked text replaces the title and subtitle when the person has not allowed sensitive Live Activity content. Not yet checked on a passcode-protected iPhone"
+                        },
+                        {
+                            "label": "Android",
+                            "text": "The notification always shows the locked text, locked or not"
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "After the app's process ends"
+                    },
+                    "items": [
+                        {
+                            "label": "iOS",
+                            "text": "The activity stays"
+                        },
+                        {
+                            "label": "Android",
+                            "text": "The activity stays. Force-stopping the app from Settings removes it"
+                        }
+                    ]
+                }
+            ]
+        },
+        "1-describe-the-content": {
+            "title": "1. Describe the content",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "Build the content in one place so every screen and action shows the same thing. Showcase keeps it in a small class:"
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "<?php\n\nnamespace App\\Support;\n\nuse Carbon\\CarbonImmutable;\nuse FirstlightUI\\LiveActivities\\Content;\n\nfinal class WaitingRoom\n{\n    public const string KEY = 'visit-812';\n\n    public static function content(int $ahead, int $minutes, bool $late = false): Content\n    {\n        return Content::make($ahead === 0 ? \"You're next\" : \"{$ahead} ahead of you\")\n            ->subtitle($late ? 'Dr Lee · told the clinic you’re running late' : 'Dr Lee · Room 4')\n            ->private('Appointment today', 'Open to see details')\n            ->countdown(CarbonImmutable::now()->addMinutes($minutes))\n            ->progress((3 - $ahead) / 3)\n            ->icon('clock.fill')\n            ->color('#0A84FF')\n            ->link('/visit')\n            ->button('visits.late', $late ? 'Late noted' : 'Running late');\n    }\n}"
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "title",
+                                "code": true
+                            },
+                            {
+                                "text": ", "
+                            },
+                            {
+                                "text": "subtitle",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "runs": [
+                                {
+                                    "text": "1 to 120 characters each. "
+                                },
+                                {
+                                    "text": "make()",
+                                    "code": true
+                                },
+                                {
+                                    "text": " takes the title."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "private($lockedTitle, $lockedSubtitle)",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "What a locked phone shows instead. On Android, what the notification always shows."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "progress($value)",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "From 0 to 1."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "countdown($endsAt)",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "The system counts down to this moment, even with the app closed."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "icon($symbol)",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "An SF Symbol on iOS. Android shows the app's notification icon."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "color($hex)",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "A six-digit hex colour."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "link($path)",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "runs": [
+                                {
+                                    "text": "The app route a tap opens. Use a route without parameters: a link such as "
+                                },
+                                {
+                                    "text": "/visits/{visit}",
+                                    "code": true
+                                },
+                                {
+                                    "text": " has not opened its screen in testing."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "button($action, $label, unlock: false)",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "runs": [
+                                {
+                                    "text": "Up to two. With "
+                                },
+                                {
+                                    "text": "unlock",
+                                    "code": true
+                                },
+                                {
+                                    "text": ", iOS asks the person to unlock first."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "text": "The content must encode to under 3,500 bytes, because ActivityKit refuses anything over 4 KB."
+                }
+            ]
+        },
+        "2-start-update-and-end-the-activity": {
+            "title": "2. Start, update and end the activity",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "Each activity has a key you choose. Starting an activity for a key that is already showing replaces what it shows."
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "use App\\Support\\WaitingRoom;\nuse FirstlightUI\\Facades\\Feedback;\nuse FirstlightUI\\LiveActivities\\Facades\\LiveActivities;\n\npublic function checkIn(): void\n{\n    LiveActivities::start(WaitingRoom::KEY, WaitingRoom::content(ahead: 3, minutes: 15)) !== null\n        ? Feedback::success('Checked in. Lock the phone to see it')->send()\n        : Feedback::warning('Live Activities need a native build, and Live Activities or notifications turned on')->send();\n}\n\npublic function advance(): void\n{\n    LiveActivities::update(WaitingRoom::KEY, WaitingRoom::content(ahead: 1, minutes: 4));\n}\n\npublic function finish(): void\n{\n    LiveActivities::end(WaitingRoom::KEY);\n}"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "start()",
+                            "code": true
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "update()",
+                            "code": true
+                        },
+                        {
+                            "text": " return an "
+                        },
+                        {
+                            "text": "Activity",
+                            "code": true
+                        },
+                        {
+                            "text": ", or null without a native build or when the person has turned Live Activities or notifications off. "
+                        },
+                        {
+                            "text": "update()",
+                            "code": true
+                        },
+                        {
+                            "text": " also returns null when no activity has the key. "
+                        },
+                        {
+                            "text": "end()",
+                            "code": true
+                        },
+                        {
+                            "text": " returns a bool. "
+                        },
+                        {
+                            "text": "LiveActivities::all()",
+                            "code": true
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "find($key)",
+                            "code": true
+                        },
+                        {
+                            "text": " list what is showing, so a screen can read the current title in "
+                        },
+                        {
+                            "text": "render()",
+                            "code": true
+                        },
+                        {
+                            "text": ":"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "$activity = LiveActivities::find(WaitingRoom::KEY);\n$showing = $activity === null ? 'Not showing' : $activity->content['title'];"
+                }
+            ]
+        },
+        "3-run-php-from-a-button": {
+            "title": "3. Run PHP from a button",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "A button names an action id. Map each id to an invokable class:"
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "// config/live-activities.php\n'actions' => [\n    'visits.late' => App\\Actions\\RunningLate::class,\n],"
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "<?php\n\nnamespace App\\Actions;\n\nuse App\\Support\\WaitingRoom;\nuse FirstlightUI\\LiveActivities\\ActionInvocation;\nuse FirstlightUI\\LiveActivities\\Content;\n\nfinal class RunningLate\n{\n    public function __invoke(ActionInvocation $invocation): Content\n    {\n        // Tell the clinic's server here.\n        cache()->forever('waiting-room.late-at', $invocation->pressedAt->toIso8601String());\n\n        return WaitingRoom::content(ahead: 2, minutes: 19, late: true);\n    }\n}"
+                },
+                {
+                    "type": "text",
+                    "text": "The class runs in the app's PHP. When the app is closed, the system starts PHP in the background to run it, so keep it short. The content it returns is what the activity shows next. Return nothing to leave the activity as it is."
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "ActionInvocation",
+                            "code": true
+                        },
+                        {
+                            "text": " carries the activity "
+                        },
+                        {
+                            "text": "key",
+                            "code": true
+                        },
+                        {
+                            "text": ", the "
+                        },
+                        {
+                            "text": "action",
+                            "code": true
+                        },
+                        {
+                            "text": " id, "
+                        },
+                        {
+                            "text": "pressedAt",
+                            "code": true
+                        },
+                        {
+                            "text": ", "
+                        },
+                        {
+                            "text": "content",
+                            "code": true
+                        },
+                        {
+                            "text": " (what the activity showed when pressed) and "
+                        },
+                        {
+                            "text": "queued",
+                            "code": true
+                        },
+                        {
+                            "text": ". When PHP can't start at the time of the press, the press is queued. Queued presses run, oldest first, when the first screen of the next launch mounts and whenever the app comes forward. "
+                        },
+                        {
+                            "text": "LiveActivities::runQueuedActions()",
+                            "code": true
+                        },
+                        {
+                            "text": " runs them and returns how many ran. So "
+                        },
+                        {
+                            "text": "queued",
+                            "code": true
+                        },
+                        {
+                            "text": " is true and "
+                        },
+                        {
+                            "text": "pressedAt",
+                            "code": true
+                        },
+                        {
+                            "text": " can be much earlier than now. Record "
+                        },
+                        {
+                            "text": "pressedAt",
+                            "code": true
+                        },
+                        {
+                            "text": ", as "
+                        },
+                        {
+                            "text": "RunningLate",
+                            "code": true
+                        },
+                        {
+                            "text": " does."
+                        }
+                    ]
+                }
+            ]
+        },
+        "4-update-the-activity-from-your-server": {
+            "title": "4. Update the activity from your server",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "iOS and Android take server updates differently, so your server sends each phone the message its platform needs. Server pushes have not yet been tested end to end."
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "iOS, through APNs.",
+                            "strong": true
+                        },
+                        {
+                            "text": " Turn on "
+                        },
+                        {
+                            "text": "push",
+                            "code": true
+                        },
+                        {
+                            "text": " in "
+                        },
+                        {
+                            "text": "config/live-activities.php",
+                            "code": true
+                        },
+                        {
+                            "text": " ("
+                        },
+                        {
+                            "text": "LIVE_ACTIVITIES_PUSH=true",
+                            "code": true
+                        },
+                        {
+                            "text": "). This adds the "
+                        },
+                        {
+                            "text": "aps-environment",
+                            "code": true
+                        },
+                        {
+                            "text": " entitlement, so the app's provisioning profile needs Push Notifications. The app then hands PHP each activity's push token through "
+                        },
+                        {
+                            "text": "LiveActivities::find()",
+                            "code": true
+                        },
+                        {
+                            "text": ", and the push-to-start token through "
+                        },
+                        {
+                            "text": "LiveActivities::pushToStartToken()",
+                            "code": true
+                        },
+                        {
+                            "text": ". Send them to your server, which uses "
+                        },
+                        {
+                            "text": "Apns",
+                            "code": true
+                        },
+                        {
+                            "text": ":"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "use FirstlightUI\\LiveActivities\\Apns;\nuse FirstlightUI\\LiveActivities\\Content;\n\n$apns = Apns::fromConfig(); // config('live-activities.apns'): .p8 key, key id, team id, bundle id\n\n$result = $apns->update($activityToken, Content::make('1 ahead of you')->subtitle('Dr Lee')->private('Appointment today'));\n$apns->end($activityToken, Content::make('Visit finished'));\n\nif ($result->tokenIsGone()) {\n    // The activity ended or the app was deleted: forget the token.\n}"
+                },
+                {
+                    "type": "text",
+                    "text": "iOS redraws the activity from the push itself, so no PHP runs on the phone."
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Android, through FCM.",
+                            "strong": true
+                        },
+                        {
+                            "text": " The phone needs an FCM push plugin that dispatches data messages in the app's PHP, such as "
+                        },
+                        {
+                            "text": "nativephp/mobile-firebase",
+                            "link": 5
+                        },
+                        {
+                            "text": ". It starts the app's PHP in the background, and this plugin updates the Live Update. "
+                        },
+                        {
+                            "text": "null",
+                            "code": true
+                        },
+                        {
+                            "text": " content ends it."
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "use FirstlightUI\\LiveActivities\\LiveActivityPush;\n\n$message = LiveActivityPush::message('visit-812', Content::make('1 ahead of you')->private('Appointment today'));\n\n// Send ['message' => $message + ['token' => $fcmToken]] to the FCM v1 API."
+                },
+                {
+                    "type": "text",
+                    "text": "Both pass through Apple's or Google's push service, encrypted in transit but not end to end, so push only what the activity shows."
+                }
+            ]
+        },
+        "5-sign-the-ios-extension-for-release": {
+            "title": "5. Sign the iOS extension for release",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The extension is an app of its own inside yours, with the bundle ID "
+                        },
+                        {
+                            "text": "<app id>.liveactivities",
+                            "code": true
+                        },
+                        {
+                            "text": ". Simulators and development builds sign it automatically. For a release build, create an App Store provisioning profile for "
+                        },
+                        {
+                            "text": "<app id>.liveactivities",
+                            "code": true
+                        },
+                        {
+                            "text": " with the same distribution certificate as the app, and name it in the build environment:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "dotenv",
+                    "text": "LIVE_ACTIVITIES_IOS_PROVISIONING_PROFILE=\"<extension profile name>\""
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "NativePHP Mobile 4.9 can't yet export an App Store build that keeps an extension's entitlements. Support is in review in "
+                        },
+                        {
+                            "text": "NativePHP/mobile-air#696",
+                            "link": 6
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "#794",
+                            "link": 7
+                        },
+                        {
+                            "text": ". Until then, bind a "
+                        },
+                        {
+                            "text": "native:package",
+                            "code": true
+                        },
+                        {
+                            "text": " command that exports through Xcode, as Showcase's "
+                        },
+                        {
+                            "text": "PackageWithExtensions",
+                            "link": 8,
+                            "code": true
+                        },
+                        {
+                            "text": " does:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "// app/Providers/AppServiceProvider.php\nuse App\\Console\\Commands\\PackageWithExtensions;\nuse Native\\Mobile\\Commands\\PackageCommand;\n\npublic function register(): void\n{\n    // Keeps the lock screen extensions' App Group entitlement in App Store exports.\n    $this->app->bind(PackageCommand::class, PackageWithExtensions::class);\n}"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The command reads the provisioning profile of Live Activities, Quick Controls and Widgets, so one command covers every Firstlight extension plugin the app uses. On Bifrost, install the extension profiles into "
+                        },
+                        {
+                            "text": "~/Library/Developer/Xcode/UserData/Provisioning Profiles",
+                            "code": true
+                        },
+                        {
+                            "text": " with a custom build command, as "
+                        },
+                        {
+                            "text": "Share Receiver's README",
+                            "link": 9
+                        },
+                        {
+                            "text": " shows."
+                        }
+                    ]
+                }
+            ]
+        },
+        "rules-to-keep": {
+            "title": "Rules to keep",
+            "blocks": [
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Anyone near the phone can read the lock screen. Keep names, diagnoses and other personal details out of the title and subtitle unless you also call "
+                        },
+                        {
+                            "text": "private()",
+                            "code": true
+                        },
+                        {
+                            "text": "."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "text": "Don't promise that iOS hides private text on a passcode-protected iPhone until you have checked it there."
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Record "
+                        },
+                        {
+                            "text": "pressedAt",
+                            "code": true
+                        },
+                        {
+                            "text": " rather than the time the class runs, because a queued press can run much later."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "text": "Keep button actions short. They run in the background with the app closed."
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "text": "Link to routes without parameters."
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "text": "Push only what the activity shows."
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "See also "
+                        },
+                        {
+                            "text": "Add Siri and app icon shortcuts",
+                            "link": 10
+                        },
+                        {
+                            "text": "."
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "links": [
+        {
+            "label": "showcase app",
+            "url": "https://github.com/firstlightui/showcase"
+        },
+        {
+            "label": "WaitingRoomScreen",
+            "url": "https://github.com/firstlightui/showcase/blob/main/app/NativeComponents/WaitingRoomScreen.php"
+        },
+        {
+            "label": "firstlightui/live-activities",
+            "url": "https://github.com/firstlightui/live-activities"
+        },
+        {
+            "label": "Add widgets",
+            "url": "add-widgets.md"
+        },
+        {
+            "label": "Add quick controls",
+            "url": "add-quick-controls.md"
+        },
+        {
+            "label": "nativephp/mobile-firebase",
+            "url": "https://nativephp.com/plugins/nativephp/mobile-firebase"
+        },
+        {
+            "label": "NativePHP/mobile-air#696",
+            "url": "https://github.com/NativePHP/mobile-air/pull/696"
+        },
+        {
+            "label": "#794",
+            "url": "https://github.com/NativePHP/mobile-air/pull/794"
+        },
+        {
+            "label": "PackageWithExtensions",
+            "url": "https://github.com/firstlightui/showcase/blob/main/app/Console/Commands/PackageWithExtensions.php"
+        },
+        {
+            "label": "Share Receiver's README",
+            "url": "https://github.com/firstlightui/share-receiver#bifrost"
+        },
+        {
+            "label": "Add Siri and app icon shortcuts",
+            "url": "add-app-shortcuts.md"
+        }
+    ]
+}

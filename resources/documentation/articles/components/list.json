@@ -9,6 +9,7 @@
         "props": "props",
         "events": "events",
         "composition-rules": "composition-rules",
+        "floating-actions": "floating-actions",
         "platform-expression": "platform-expression",
         "adapter-note": "adapter-note",
         "screenshots": "screenshots"
@@ -155,6 +156,50 @@
                         {
                             "label": "Purpose",
                             "text": "Controls native scroll indicator visibility. Defaults to upstream platform behaviour when omitted."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "content-inset-bottom",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Accepted type",
+                            "runs": [
+                                {
+                                    "text": "int|float",
+                                    "code": true
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Purpose",
+                            "runs": [
+                                {
+                                    "text": "Space after the last row, inside the scroll view, in points on iOS and dp on Android. Rows still scroll under a floating action, and the end of the list stops above it. Bind it, as in "
+                                },
+                                {
+                                    "text": ":content-inset-bottom=\"60\"",
+                                    "code": true
+                                },
+                                {
+                                    "text": ". Defaults to "
+                                },
+                                {
+                                    "text": "0",
+                                    "code": true
+                                },
+                                {
+                                    "text": "."
+                                }
+                            ]
                         }
                     ]
                 },
@@ -316,12 +361,48 @@
                 }
             ]
         },
+        "floating-actions": {
+            "title": "Floating actions",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "On Android a List keeps its end clear of a "
+                        },
+                        {
+                            "text": "Toolbar",
+                            "link": 6
+                        },
+                        {
+                            "text": " on the same screen by itself, so the last row is never under the toolbar, even when the list is too short to scroll. Anything else that floats over a list, such as your own floating button, needs "
+                        },
+                        {
+                            "text": "content-inset-bottom",
+                            "code": true
+                        },
+                        {
+                            "text": " set to its height plus its distance from the bottom edge:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "blade",
+                    "text": "<firstlight:list class=\"w-full flex-1\" :content-inset-bottom=\"60\">\n    ...\n</firstlight:list>"
+                },
+                {
+                    "type": "text",
+                    "text": "Padding outside the list instead stops the scroll view above the action, which slices whichever row is at that edge while the list is not at its end."
+                }
+            ]
+        },
         "platform-expression": {
             "title": "Platform expression",
             "blocks": [
                 {
                     "type": "text",
-                    "text": "List delegates scrolling, separators, grouped section chrome, pull-to-refresh, and end-reached detection to the official Mobile UI list renderer on both platforms while retaining Firstlight List Item rows."
+                    "text": "List delegates scrolling, separators, grouped section chrome, pull-to-refresh, and end-reached detection to the official Mobile UI list renderer on both platforms while retaining Firstlight List Item rows. Firstlight adds the bottom content inset: a content margin on iOS, and a trailing spacer row on Android."
                 }
             ]
         },
@@ -409,6 +490,10 @@
         {
             "label": "Build a large list screen",
             "url": "../how-to/build-a-large-list-screen.md"
+        },
+        {
+            "label": "Toolbar",
+            "url": "toolbar.md"
         }
     ]
 }

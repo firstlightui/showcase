@@ -1078,7 +1078,7 @@
                 },
                 {
                     "type": "text",
-                    "text": "Actions and the dismiss control meet the platform baseline of at least 44 points on iOS and 48 dp on Android. Long text wraps, controls reflow under constrained width or large text, and both platforms preserve dark mode, contrast, and right-to-left layout. Automatic timing pauses while an action or the dismiss control owns accessibility focus."
+                    "text": "Actions and the dismiss control meet the platform baseline of at least 44 points on iOS and 48 dp on Android. Long text wraps, controls reflow under large text, and both platforms preserve dark mode, contrast, and right-to-left layout. Automatic timing pauses while an action or the dismiss control owns accessibility focus."
                 },
                 {
                     "type": "text",
@@ -1174,7 +1174,7 @@
                             "code": true
                         },
                         {
-                            "text": " with semantic tone treatment, navigation-bar and IME padding, responsive action layout, and TalkBack live-region behaviour."
+                            "text": " on the inverse surface with the action beside the message and a tone-coloured icon (warning keeps its warning colours), navigation-bar and IME padding, and TalkBack live-region behaviour."
                         }
                     ]
                 },

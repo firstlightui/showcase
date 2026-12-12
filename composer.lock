@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "416b54dd5749305b2082debee82b5518",
+    "content-hash": "93a728a7e6b3316fd643537b0e624424",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -852,16 +852,16 @@
         },
         {
             "name": "firstlightui/chat",
-            "version": "1.0.0-beta1",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/chat.git",
-                "reference": "11c6f2704c30ec28ca6dba36ab93c829c8363c72"
+                "reference": "6f58f7b8c8aacb9aa68a1934c45b6fca8250152a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/chat/zipball/11c6f2704c30ec28ca6dba36ab93c829c8363c72",
-                "reference": "11c6f2704c30ec28ca6dba36ab93c829c8363c72",
+                "url": "https://api.github.com/repos/firstlightui/chat/zipball/6f58f7b8c8aacb9aa68a1934c45b6fca8250152a",
+                "reference": "6f58f7b8c8aacb9aa68a1934c45b6fca8250152a",
                 "shasum": ""
             },
             "require": {
@@ -917,8 +917,8 @@
                 "issues": "https://github.com/firstlightui/chat/issues",
                 "source": "https://github.com/firstlightui/chat"
             },
-            "time": "2026-11-28T16:46:04+00:00",
-            "published-time": "2026-11-28T20:11:25+00:00"
+            "time": "2026-12-12T19:21:34+00:00",
+            "published-time": "2026-12-12T19:21:38+00:00"
         },
         {
             "name": "firstlightui/chat-protocol",
@@ -974,16 +974,16 @@
         },
         {
             "name": "firstlightui/chat-server",
-            "version": "1.0.0-beta1",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/chat-server.git",
-                "reference": "a94e0064d773d99e739242136c0fc103c6235f3f"
+                "reference": "5d7c62ff3efe5d8308f35c455d604d4c7d05fd08"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/chat-server/zipball/a94e0064d773d99e739242136c0fc103c6235f3f",
-                "reference": "a94e0064d773d99e739242136c0fc103c6235f3f",
+                "url": "https://api.github.com/repos/firstlightui/chat-server/zipball/5d7c62ff3efe5d8308f35c455d604d4c7d05fd08",
+                "reference": "5d7c62ff3efe5d8308f35c455d604d4c7d05fd08",
                 "shasum": ""
             },
             "require": {
@@ -1040,8 +1040,8 @@
                 "issues": "https://github.com/firstlightui/chat-server/issues",
                 "source": "https://github.com/firstlightui/chat-server"
             },
-            "time": "2026-11-28T09:36:00+00:00",
-            "published-time": "2026-11-28T20:12:43+00:00"
+            "time": "2026-12-12T19:22:27+00:00",
+            "published-time": "2026-12-12T19:22:32+00:00"
         },
         {
             "name": "firstlightui/custom-tabs",
@@ -1109,16 +1109,16 @@
         },
         {
             "name": "firstlightui/live-activities",
-            "version": "v1.0.0-beta3",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/live-activities.git",
-                "reference": "84b183f2a288c6f3dcc98185e8ae207e74b7386b"
+                "reference": "56730fa22466a46b3a9655115b99f5100df2dc2b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/live-activities/zipball/84b183f2a288c6f3dcc98185e8ae207e74b7386b",
-                "reference": "84b183f2a288c6f3dcc98185e8ae207e74b7386b",
+                "url": "https://api.github.com/repos/firstlightui/live-activities/zipball/56730fa22466a46b3a9655115b99f5100df2dc2b",
+                "reference": "56730fa22466a46b3a9655115b99f5100df2dc2b",
                 "shasum": ""
             },
             "require": {
@@ -1157,10 +1157,10 @@
             "description": "Live Activities on iOS and Live Updates on Android for NativePHP Mobile, with lock-screen privacy, buttons that run PHP while the app is closed, and push tokens.",
             "support": {
                 "issues": "https://github.com/firstlightui/live-activities/issues",
-                "source": "https://github.com/firstlightui/live-activities/tree/v1.0.0-beta3"
+                "source": "https://github.com/firstlightui/live-activities/tree/v1.0.0"
             },
-            "time": "2026-12-12T17:18:35+00:00",
-            "published-time": "2026-12-12T17:18:40+00:00"
+            "time": "2026-12-12T19:21:24+00:00",
+            "published-time": "2026-12-12T19:21:28+00:00"
         },
         {
             "name": "firstlightui/local-ai",
@@ -1293,16 +1293,16 @@
         },
         {
             "name": "firstlightui/nativephp",
-            "version": "v1.3.0-beta3",
+            "version": "v1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/nativephp.git",
-                "reference": "072a2d0e5feb88ab34b31c26b4d9723a004d418f"
+                "reference": "c6fd98a8bd164ed247af6885beddcde0ad70f37e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/nativephp/zipball/072a2d0e5feb88ab34b31c26b4d9723a004d418f",
-                "reference": "072a2d0e5feb88ab34b31c26b4d9723a004d418f",
+                "url": "https://api.github.com/repos/firstlightui/nativephp/zipball/c6fd98a8bd164ed247af6885beddcde0ad70f37e",
+                "reference": "c6fd98a8bd164ed247af6885beddcde0ad70f37e",
                 "shasum": ""
             },
             "require": {
@@ -1363,21 +1363,21 @@
                 "issues": "https://github.com/firstlightui/nativephp/issues",
                 "source": "https://github.com/firstlightui/nativephp"
             },
-            "time": "2026-11-28T22:39:35+00:00",
-            "published-time": "2026-11-28T22:39:41+00:00"
+            "time": "2026-12-12T19:42:02+00:00",
+            "published-time": "2026-12-12T19:42:08+00:00"
         },
         {
             "name": "firstlightui/quick-controls",
-            "version": "v1.0.0-beta2",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/quick-controls.git",
-                "reference": "301fe38a497cd36728798c39606f85292c8afb68"
+                "reference": "33d9c2453cc7f1adbf9bcb454437e466c72829c5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/quick-controls/zipball/301fe38a497cd36728798c39606f85292c8afb68",
-                "reference": "301fe38a497cd36728798c39606f85292c8afb68",
+                "url": "https://api.github.com/repos/firstlightui/quick-controls/zipball/33d9c2453cc7f1adbf9bcb454437e466c72829c5",
+                "reference": "33d9c2453cc7f1adbf9bcb454437e466c72829c5",
                 "shasum": ""
             },
             "require": {
@@ -1416,23 +1416,23 @@
             "description": "Control Center controls on iOS and Quick Settings tiles on Android for NativePHP Mobile, with presses that run PHP while the app is closed.",
             "support": {
                 "issues": "https://github.com/firstlightui/quick-controls/issues",
-                "source": "https://github.com/firstlightui/quick-controls/tree/v1.0.0-beta2"
+                "source": "https://github.com/firstlightui/quick-controls/tree/v1.0.0"
             },
-            "time": "2026-12-12T17:18:38+00:00",
-            "published-time": "2026-12-12T17:18:43+00:00"
+            "time": "2026-12-12T19:21:25+00:00",
+            "published-time": "2026-12-12T19:21:30+00:00"
         },
         {
             "name": "firstlightui/widgets",
-            "version": "v1.0.0-beta2",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/widgets.git",
-                "reference": "2a4dd495a3b7f10f95a12f0062979b8079b98663"
+                "reference": "5e7494506b25a5d085ff3ec02c7e1115af11a741"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/widgets/zipball/2a4dd495a3b7f10f95a12f0062979b8079b98663",
-                "reference": "2a4dd495a3b7f10f95a12f0062979b8079b98663",
+                "url": "https://api.github.com/repos/firstlightui/widgets/zipball/5e7494506b25a5d085ff3ec02c7e1115af11a741",
+                "reference": "5e7494506b25a5d085ff3ec02c7e1115af11a741",
                 "shasum": ""
             },
             "require": {
@@ -1471,10 +1471,10 @@
             "description": "Home Screen and Lock Screen widgets on iOS and home-screen widgets on Android for NativePHP Mobile, with lock-screen privacy and buttons that run PHP while the app is closed.",
             "support": {
                 "issues": "https://github.com/firstlightui/widgets/issues",
-                "source": "https://github.com/firstlightui/widgets/tree/v1.0.0-beta2"
+                "source": "https://github.com/firstlightui/widgets/tree/v1.0.0"
             },
-            "time": "2026-12-12T17:18:40+00:00",
-            "published-time": "2026-12-12T17:18:45+00:00"
+            "time": "2026-12-12T19:21:27+00:00",
+            "published-time": "2026-12-12T19:21:32+00:00"
         },
         {
             "name": "fruitcake/php-cors",
@@ -11681,13 +11681,7 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {
-        "firstlightui/chat": 10,
-        "firstlightui/chat-server": 10,
-        "firstlightui/live-activities": 10,
-        "firstlightui/quick-controls": 10,
-        "firstlightui/widgets": 10
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

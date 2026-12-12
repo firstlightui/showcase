@@ -573,7 +573,7 @@
                 },
                 {
                     "type": "text",
-                    "text": "Text follows Dynamic Type on iOS and system font scaling on Android. Long labels and accessibility sizes expand or wrap rather than truncating their meaning. Semantic theme colours are checked at render time; when a customised foreground and background are below 4.5:1 contrast, Firstlight uses whichever of black or white has the stronger ratio."
+                    "text": "Text follows Dynamic Type on iOS and system font scaling on Android. Long labels and accessibility sizes expand or wrap rather than truncating their meaning. Semantic theme colours are checked at render time. When a customised foreground and background are below 4.5:1 contrast, Firstlight keeps the theme's text colour and deepens the darker colour of the pair until it reaches 4.5:1, so white-on-colour themes keep white text on every tone."
                 }
             ]
         },

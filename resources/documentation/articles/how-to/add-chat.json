@@ -1,7 +1,7 @@
 {
     "id": "how-to/add-chat",
     "title": "Add chat to your app",
-    "description": "Coming soon. Recipe for native one-to-one and group chat with an offline outbox, receipts, typing, photos and files, on your own Laravel backend.",
+    "description": "Recipe for native one-to-one and group chat with an offline outbox, receipts, typing, photos and files, on your own Laravel backend.",
     "group": "Guides",
     "anchors": {
         "add-chat-to-your-app": "overview",
@@ -15,18 +15,6 @@
         "overview": {
             "title": "Overview",
             "blocks": [
-                {
-                    "type": "text",
-                    "runs": [
-                        {
-                            "text": "Coming soon.",
-                            "strong": true
-                        },
-                        {
-                            "text": " The chat packages are in beta: they work end to end in the showcase app and may still change before 1.0."
-                        }
-                    ]
-                },
                 {
                     "type": "text",
                     "text": "This recipe gives an app a conversation list and a conversation screen. People message each other one to one or in groups, with photos and files, delivery and read receipts, typing and unread badges. Messages sent offline wait in an outbox and go out in order when the phone is back online."
@@ -159,7 +147,7 @@
                 {
                     "type": "code",
                     "language": "bash",
-                    "text": "composer require \"firstlightui/chat-server:^1.0@beta\"\nphp artisan migrate"
+                    "text": "composer require firstlightui/chat-server:^1.0\nphp artisan migrate"
                 },
                 {
                     "type": "text",
@@ -211,7 +199,7 @@
                 {
                     "type": "code",
                     "language": "bash",
-                    "text": "composer require \"firstlightui/chat:^1.0@beta\"\nphp artisan native:plugin:register firstlightui/chat"
+                    "text": "composer require firstlightui/chat:^1.0\nphp artisan native:plugin:register firstlightui/chat"
                 },
                 {
                     "type": "text",
@@ -363,7 +351,7 @@
                     "type": "item",
                     "marker": "•",
                     "depth": 0,
-                    "text": "Replying from a notification on iOS is planned and not in the beta."
+                    "text": "Replying from a notification on iOS is planned and not in 1.0."
                 }
             ]
         }

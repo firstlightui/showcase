@@ -2004,7 +2004,14 @@
                             "code": true
                         },
                         {
-                            "text": " inside one enabled-aware clickable surface, with Material typography, content slots, ripple and disabled semantics, and a 48-dp minimum target."
+                            "text": " inside one enabled-aware clickable surface, with Material typography, content slots, ripple and disabled semantics, and a 48-dp minimum target. As on iOS, a row paints no background of its own unless it sits directly in a List or List Section, so a rounded card around it keeps its corners; directly in a List or List Section, Firstlight's or "
+                        },
+                        {
+                            "text": "native:list",
+                            "code": true
+                        },
+                        {
+                            "text": ", it paints the theme's surface colour."
                         }
                     ]
                 },

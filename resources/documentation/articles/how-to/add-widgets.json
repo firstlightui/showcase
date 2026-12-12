@@ -1,0 +1,755 @@
+{
+    "id": "how-to/add-widgets",
+    "title": "Add home and lock screen widgets",
+    "description": "Recipe for Home Screen and Lock Screen widgets on iOS and home-screen widgets on Android, filled from PHP, with buttons that run PHP while the app is closed.",
+    "group": "Guides",
+    "anchors": {
+        "add-home-and-lock-screen-widgets": "overview",
+        "before-you-start": "before-you-start",
+        "1-declare-the-widget": "1-declare-the-widget",
+        "2-fill-the-widget-from-php": "2-fill-the-widget-from-php",
+        "3-run-php-from-a-button": "3-run-php-from-a-button",
+        "4-update-the-widget-from-your-server": "4-update-the-widget-from-your-server",
+        "5-sign-ios-release-builds": "5-sign-ios-release-builds",
+        "rules-to-keep": "rules-to-keep"
+    },
+    "chapters": {
+        "overview": {
+            "title": "Overview",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "This recipe puts a clinic's Today widget on the Home Screen. It shows the next appointment, a countdown to it, and who is waiting. A Running late button updates the widget without opening the app, and a tap opens the Today screen."
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "This recipe runs in the "
+                        },
+                        {
+                            "text": "showcase app",
+                            "link": 0
+                        },
+                        {
+                            "text": ", in "
+                        },
+                        {
+                            "text": "TodayScreen",
+                            "link": 1,
+                            "code": true
+                        },
+                        {
+                            "text": ". It has no recipe test yet."
+                        }
+                    ]
+                }
+            ]
+        },
+        "before-you-start": {
+            "title": "Before you start",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The recipe uses "
+                        },
+                        {
+                            "text": "firstlightui/widgets",
+                            "link": 2,
+                            "code": true
+                        },
+                        {
+                            "text": ", free and MIT licensed. It has been checked on the iOS 27 simulator, the Android 17 emulator, and a physical iPhone and Android phone in signed TestFlight and Google Play builds of Firstlight Showcase 1.3.1."
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "bash",
+                    "text": "composer require firstlightui/widgets:^1.0\nphp artisan native:plugin:register firstlightui/widgets\nphp artisan vendor:publish --tag=widgets-config"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "It needs PHP 8.4 or later, "
+                        },
+                        {
+                            "text": "nativephp/mobile",
+                            "code": true
+                        },
+                        {
+                            "text": " 4.9 or later, iOS 18 or later and Android 8 (API 26) or later. You add nothing to Xcode or "
+                        },
+                        {
+                            "text": "AndroidManifest.xml",
+                            "code": true
+                        },
+                        {
+                            "text": ": on every "
+                        },
+                        {
+                            "text": "native:run",
+                            "code": true
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "native:build",
+                            "code": true
+                        },
+                        {
+                            "text": ", the plugin adds a WidgetKit extension on iOS and an app widget provider per widget on Android."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "text": "Widgets draw one fixed template, the same on both platforms: a title, a large value, a subtitle, up to three rows, a countdown, progress and up to two buttons. A layout of your own needs your own SwiftUI and Android code. On Android 12 and later, widgets take their background and text colours from the wallpaper (Material You)."
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "For a countdown on the Lock Screen while something is under way, see "
+                        },
+                        {
+                            "text": "Add Live Activities",
+                            "link": 3
+                        },
+                        {
+                            "text": ". For a button in Control Center or Quick Settings, see "
+                        },
+                        {
+                            "text": "Add Control Center controls and Quick Settings tiles",
+                            "link": 4
+                        },
+                        {
+                            "text": "."
+                        }
+                    ]
+                }
+            ]
+        },
+        "1-declare-the-widget": {
+            "title": "1. Declare the widget",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "Each widget has an id, a name for the widget gallery, and its sizes. Each button action maps an id to an invokable class:"
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "// config/widgets.php\nuse App\\Actions\\TodayRunningLate;\n\nreturn [\n    'widgets' => [\n        'clinic.today' => [\n            'title' => 'Today',\n            'description' => 'Your next appointment and the waiting room',\n            'sizes' => ['small', 'medium', 'lock'],\n        ],\n    ],\n\n    'actions' => [\n        'clinic.running-late' => TodayRunningLate::class,\n    ],\n];"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "small",
+                            "code": true
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "medium",
+                            "code": true
+                        },
+                        {
+                            "text": " are Home Screen sizes on both platforms. "
+                        },
+                        {
+                            "text": "lock",
+                            "code": true
+                        },
+                        {
+                            "text": " is the iOS Lock Screen. Small widgets show the title, value, countdown, subtitle and progress. Medium widgets add the rows and buttons."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "text": "Widgets are compiled into the app, so a change takes effect on the next build. An app can have up to five."
+                }
+            ]
+        },
+        "2-fill-the-widget-from-php": {
+            "title": "2. Fill the widget from PHP",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Widgets::set()",
+                            "code": true
+                        },
+                        {
+                            "text": " stores the content. The system draws it with the app closed, and every copy of the widget shows the same content:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "use Carbon\\CarbonImmutable;\nuse FirstlightUI\\Widgets\\Facades\\Widgets;\nuse FirstlightUI\\Widgets\\WidgetContent;\n\nWidgets::set('clinic.today', WidgetContent::make('Today')\n    ->value('10:30 · Ana Ruiz')\n    ->subtitle('2 waiting · Dr Lee')\n    ->row('Ana Ruiz', '10:30')\n    ->row('Ben Cho', '11:00')\n    ->row('Cleo Park', '11:30')\n    ->private('Appointment today', 'Unlock to see who')\n    ->countdown(CarbonImmutable::now()->addMinutes(25))\n    ->progress(1 / 3)\n    ->icon('calendar')\n    ->color('#0A84FF')\n    ->link('/today')\n    ->button('clinic.running-late', 'Running late'));"
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "value()",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "The large text, up to 40 characters."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "subtitle()",
+                                "code": true
+                            },
+                            {
+                                "text": ", "
+                            },
+                            {
+                                "text": "row()",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "A line under the value, and up to three rows of a label and a detail."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "countdown()",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "A moment the system counts down to on its own."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "progress()",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "A value from 0 to 1."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "private()",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "The locked text iOS shows in place of the value, subtitle and rows."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "icon()",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "An SF Symbol on iOS. Android shows the app icon."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "color()",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "A six-digit hex colour that tints the title, progress and buttons."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "link()",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "The app path a tap on the widget opens."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "button()",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Meaning",
+                            "text": "Up to two buttons, each naming an action id."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "set()",
+                            "code": true
+                        },
+                        {
+                            "text": " returns "
+                        },
+                        {
+                            "text": "false",
+                            "code": true
+                        },
+                        {
+                            "text": " without a native build. "
+                        },
+                        {
+                            "text": "Widgets::content('clinic.today')",
+                            "code": true
+                        },
+                        {
+                            "text": " returns what the widget shows now, or "
+                        },
+                        {
+                            "text": "null",
+                            "code": true
+                        },
+                        {
+                            "text": " before anything set it. Format times in the person's timezone, because "
+                        },
+                        {
+                            "text": "app.timezone",
+                            "code": true
+                        },
+                        {
+                            "text": " is usually UTC."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "iOS limits how often a widget redraws, so don't call "
+                        },
+                        {
+                            "text": "set()",
+                            "code": true
+                        },
+                        {
+                            "text": " to tick a clock. A countdown keeps running without updates."
+                        }
+                    ]
+                }
+            ]
+        },
+        "3-run-php-from-a-button": {
+            "title": "3. Run PHP from a button",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "A press starts the app's PHP in the background, even when the app is closed. The action receives a "
+                        },
+                        {
+                            "text": "WidgetPress",
+                            "code": true
+                        },
+                        {
+                            "text": " and may return the content to show next:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "<?php\n\nnamespace App\\Actions;\n\nuse FirstlightUI\\Widgets\\WidgetContent;\nuse FirstlightUI\\Widgets\\WidgetPress;\n\nfinal class TodayRunningLate\n{\n    public function __invoke(WidgetPress $press): WidgetContent\n    {\n        cache()->forever('clinic-today.late-at', $press->pressedAt->toIso8601String());\n\n        return WidgetContent::fromArray($press->content)\n            ->subtitle('Running 15 min late');\n    }\n}"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "$press->content",
+                            "code": true
+                        },
+                        {
+                            "text": " is what the widget showed at the press. An action that returns nothing leaves the widget as it is. Keep the action short."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "When PHP can't start, the press is queued and runs on the next launch. Then "
+                        },
+                        {
+                            "text": "$press->queued",
+                            "code": true
+                        },
+                        {
+                            "text": " is "
+                        },
+                        {
+                            "text": "true",
+                            "code": true
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "$press->pressedAt",
+                            "code": true
+                        },
+                        {
+                            "text": " can be much earlier than now. Record "
+                        },
+                        {
+                            "text": "pressedAt",
+                            "code": true
+                        },
+                        {
+                            "text": ", as "
+                        },
+                        {
+                            "text": "TodayRunningLate",
+                            "code": true
+                        },
+                        {
+                            "text": " does."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "button('clinic.running-late', 'Running late', unlock: true)",
+                            "code": true
+                        },
+                        {
+                            "text": " asks for the passcode first on a locked iPhone."
+                        }
+                    ]
+                }
+            ]
+        },
+        "4-update-the-widget-from-your-server": {
+            "title": "4. Update the widget from your server",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "WidgetPush::message()",
+                            "code": true
+                        },
+                        {
+                            "text": " builds a Firebase Cloud Messaging data message that sets a widget's content. The phone needs an FCM push plugin that dispatches data messages in the app's PHP, such as "
+                        },
+                        {
+                            "text": "nativephp/mobile-firebase",
+                            "link": 5
+                        },
+                        {
+                            "text": ". This path has not been tested end to end with a real server."
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "use FirstlightUI\\Widgets\\WidgetContent;\nuse FirstlightUI\\Widgets\\WidgetPush;\n\n$message = WidgetPush::message('clinic.today', WidgetContent::make('Today')\n    ->value('11:00 · Ben Cho')\n    ->subtitle('1 waiting')\n    ->private('Appointment today'));\n\n// Send ['message' => $message + ['token' => $fcmToken]] to the FCM v1 API."
+                },
+                {
+                    "type": "text",
+                    "text": "iOS delivers background pushes when it chooses, and not at all after the person force-quits the app, so an update can arrive late."
+                }
+            ]
+        },
+        "5-sign-ios-release-builds": {
+            "title": "5. Sign iOS release builds",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "The widget extension is its own app inside yours. Its bundle ID is "
+                        },
+                        {
+                            "text": "<app id>.widgets",
+                            "code": true
+                        },
+                        {
+                            "text": ", and it shares the App Group "
+                        },
+                        {
+                            "text": "group.<app id>",
+                            "code": true
+                        },
+                        {
+                            "text": " with the app. Simulators and development builds sign automatically. For a release, register the App Group for both identifiers, make an App Store profile for the extension, and name it in the build environment:"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "dotenv",
+                    "text": "WIDGETS_IOS_PROVISIONING_PROFILE=\"<extension profile name>\""
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "NativePHP Mobile 4.9 can't yet export an App Store build that keeps an extension's entitlements. Support is in review in "
+                        },
+                        {
+                            "text": "NativePHP/mobile-air#696",
+                            "link": 6
+                        },
+                        {
+                            "text": " and "
+                        },
+                        {
+                            "text": "#794",
+                            "link": 7
+                        },
+                        {
+                            "text": ". Until then, bind a "
+                        },
+                        {
+                            "text": "native:package",
+                            "code": true
+                        },
+                        {
+                            "text": " command that exports through Xcode, as Showcase does with "
+                        },
+                        {
+                            "text": "PackageWithExtensions",
+                            "link": 8,
+                            "code": true
+                        },
+                        {
+                            "text": ":"
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "php",
+                    "text": "// app/Providers/AppServiceProvider.php\n$this->app->bind(PackageCommand::class, PackageWithExtensions::class);"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "On Bifrost, install the extension profiles into "
+                        },
+                        {
+                            "text": "~/Library/Developer/Xcode/UserData/Provisioning Profiles",
+                            "code": true
+                        },
+                        {
+                            "text": " with a custom build command, as "
+                        },
+                        {
+                            "text": "Share Receiver's README",
+                            "link": 9
+                        },
+                        {
+                            "text": " shows."
+                        }
+                    ]
+                }
+            ]
+        },
+        "rules-to-keep": {
+            "title": "Rules to keep",
+            "blocks": [
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Use "
+                        },
+                        {
+                            "text": "private()",
+                            "code": true
+                        },
+                        {
+                            "text": " for anything identifying. The iOS Lock Screen privacy has not been checked on a passcode-protected iPhone yet."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Android widgets are home-screen only and show private content in full. Keep patient-identifying or private details out of widgets there, or use "
+                        },
+                        {
+                            "text": "private()",
+                            "code": true
+                        },
+                        {
+                            "text": " knowing Android still shows the details."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Record "
+                        },
+                        {
+                            "text": "pressedAt",
+                            "code": true
+                        },
+                        {
+                            "text": " rather than the time the action runs, because a queued press can run much later."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Don't redraw a widget to tick a clock. Use "
+                        },
+                        {
+                            "text": "countdown()",
+                            "code": true
+                        },
+                        {
+                            "text": "."
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "links": [
+        {
+            "label": "showcase app",
+            "url": "https://github.com/firstlightui/showcase"
+        },
+        {
+            "label": "TodayScreen",
+            "url": "https://github.com/firstlightui/showcase/blob/main/app/NativeComponents/TodayScreen.php"
+        },
+        {
+            "label": "firstlightui/widgets",
+            "url": "https://github.com/firstlightui/widgets"
+        },
+        {
+            "label": "Add Live Activities",
+            "url": "add-live-activities.md"
+        },
+        {
+            "label": "Add Control Center controls and Quick Settings tiles",
+            "url": "add-quick-controls.md"
+        },
+        {
+            "label": "nativephp/mobile-firebase",
+            "url": "https://nativephp.com/plugins/nativephp/mobile-firebase"
+        },
+        {
+            "label": "NativePHP/mobile-air#696",
+            "url": "https://github.com/NativePHP/mobile-air/pull/696"
+        },
+        {
+            "label": "#794",
+            "url": "https://github.com/NativePHP/mobile-air/pull/794"
+        },
+        {
+            "label": "PackageWithExtensions",
+            "url": "https://github.com/firstlightui/showcase/blob/main/app/Console/Commands/PackageWithExtensions.php"
+        },
+        {
+            "label": "Share Receiver's README",
+            "url": "https://github.com/firstlightui/share-receiver#bifrost"
+        }
+    ]
+}

@@ -6,6 +6,7 @@
     "anchors": {
         "let-people-customise-their-tabs": "overview",
         "before-you-start": "before-you-start",
+        "platform-support": "platform-support",
         "how-the-pieces-fit": "how-the-pieces-fit",
         "1-declare-the-tabs": "1-declare-the-tabs",
         "2-show-the-bar-and-add-its-screens": "2-show-the-bar-and-add-its-screens",
@@ -89,6 +90,135 @@
                         },
                         {
                             "text": " and no rebuild beyond Firstlight's own."
+                        }
+                    ]
+                }
+            ]
+        },
+        "platform-support": {
+            "title": "Platform support",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "The recipe works on iOS and Android with the same code. Its floors are Firstlight's: iOS 18.2 and Android 10 (API 29). NativePHP Mobile on its own allows API 26, but Firstlight raises the floor to 29. The platforms differ in these ways:"
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Tab bar.",
+                            "strong": true
+                        },
+                        {
+                            "text": " iOS uses the system tab bar. Android uses NativePHP's Material 3 navigation bar, or Firstlight's own Material 3 bar with "
+                        },
+                        {
+                            "text": "presentation('firstlight:tabs')",
+                            "code": true
+                        },
+                        {
+                            "text": ". That option has no effect on iOS."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "More.",
+                            "strong": true
+                        },
+                        {
+                            "text": " Both platforms use the recipe's More screen, not UIKit's built-in More tab, and allow up to 5 tabs counting More. A tab opened from More is pushed, and NativePHP hides the bar on pushed screens unless you call "
+                        },
+                        {
+                            "text": "hideOnPush(false)",
+                            "code": true
+                        },
+                        {
+                            "text": "."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Dragging.",
+                            "strong": true
+                        },
+                        {
+                            "text": " iOS shows the system reorder handle, and a long press does not lift a row. On Android people can drag the handle or long-press anywhere on the row."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Tab history.",
+                            "strong": true
+                        },
+                        {
+                            "text": " iOS ties each tab's history to its position in the bar, so a tab that moves goes back to its first screen once, when the person taps Done ("
+                        },
+                        {
+                            "text": "NativePHP/mobile-air#737",
+                            "link": 4
+                        },
+                        {
+                            "text": "). Android keeps no separate history per tab."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Highlighting More.",
+                            "strong": true
+                        },
+                        {
+                            "text": " NativePHP's "
+                        },
+                        {
+                            "text": "highlight()",
+                            "code": true
+                        },
+                        {
+                            "text": " has no effect (the same issue), so "
+                        },
+                        {
+                            "text": "CustomTabs::bar()",
+                            "code": true
+                        },
+                        {
+                            "text": " highlights More itself on screens that belong to a tab in More."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "See the "
+                        },
+                        {
+                            "text": "Custom Tabs README",
+                            "link": 5
+                        },
+                        {
+                            "text": " for the full list."
                         }
                     ]
                 }
@@ -362,7 +492,7 @@
                         },
                         {
                             "text": "Tabs",
-                            "link": 4
+                            "link": 6
                         },
                         {
                             "text": ". Then register the More screen and the editor in "
@@ -694,7 +824,7 @@
                         },
                         {
                             "text": "Test screens",
-                            "link": 5
+                            "link": 7
                         },
                         {
                             "text": " for more of "
@@ -734,6 +864,14 @@
         {
             "label": "Reorder List",
             "url": "../components/reorder-list.md"
+        },
+        {
+            "label": "NativePHP/mobile-air#737",
+            "url": "https://github.com/NativePHP/mobile-air/issues/737"
+        },
+        {
+            "label": "Custom Tabs README",
+            "url": "https://github.com/firstlightui/custom-tabs#platform-support"
         },
         {
             "label": "Tabs",
