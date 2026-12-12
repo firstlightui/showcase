@@ -20,6 +20,14 @@ return [
             'icon' => 'stethoscope',
             'android_icon' => 'play',
         ],
+        // Opens the Today screen without running PHP first.
+        'schedule.today' => [
+            'type' => 'button',
+            'title' => 'Today',
+            'open' => '/today',
+            'icon' => 'calendar',
+            'android_icon' => 'schedule',
+        ],
     ],
 
     'ios' => [

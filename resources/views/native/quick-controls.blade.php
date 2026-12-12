@@ -8,4 +8,6 @@
     <firstlight:list-section header="Start visit" footer="A button control. Pressing it runs a PHP action without opening the app.">
         <firstlight:list-item headline="Last pressed" :supporting="$visitStartedAt ?? 'Not yet'" leading-icon="history" leading-icon-ios="clock.arrow.circlepath" leading-icon-android="history" leading-icon-tone="warning" @press="refresh" />
     </firstlight:list-section>
+
+    <firstlight:list-section header="Today" footer="A button control that opens the app at the Today screen. On a locked phone it asks for the passcode first." />
 </firstlight:list>

@@ -34,7 +34,7 @@
         "firstlightui/local-ai": "^1.0",
         "firstlightui/local-ocr": "^1.0",
         "firstlightui/nativephp": "^1.3",
-        "firstlightui/quick-controls": "^1.0",
+        "firstlightui/quick-controls": "^1.1",
         "firstlightui/widgets": "^1.0",
         "laravel/framework": "^13.8",
         "laravel/tinker": "^3.0",

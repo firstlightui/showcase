@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "93a728a7e6b3316fd643537b0e624424",
+    "content-hash": "ba27735a4fdf4f8d7349c76623ebeadc",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1368,16 +1368,16 @@
         },
         {
             "name": "firstlightui/quick-controls",
-            "version": "v1.0.0",
+            "version": "v1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/quick-controls.git",
-                "reference": "33d9c2453cc7f1adbf9bcb454437e466c72829c5"
+                "reference": "158354c7f491c609f0a4b054f8efe09cadefd45d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/quick-controls/zipball/33d9c2453cc7f1adbf9bcb454437e466c72829c5",
-                "reference": "33d9c2453cc7f1adbf9bcb454437e466c72829c5",
+                "url": "https://api.github.com/repos/firstlightui/quick-controls/zipball/158354c7f491c609f0a4b054f8efe09cadefd45d",
+                "reference": "158354c7f491c609f0a4b054f8efe09cadefd45d",
                 "shasum": ""
             },
             "require": {
@@ -1416,10 +1416,10 @@
             "description": "Control Center controls on iOS and Quick Settings tiles on Android for NativePHP Mobile, with presses that run PHP while the app is closed.",
             "support": {
                 "issues": "https://github.com/firstlightui/quick-controls/issues",
-                "source": "https://github.com/firstlightui/quick-controls/tree/v1.0.0"
+                "source": "https://github.com/firstlightui/quick-controls/tree/v1.1.0"
             },
-            "time": "2026-12-12T19:21:25+00:00",
-            "published-time": "2026-12-12T19:21:30+00:00"
+            "time": "2026-12-12T21:39:37+00:00",
+            "published-time": "2026-12-12T21:39:42+00:00"
         },
         {
             "name": "firstlightui/widgets",
