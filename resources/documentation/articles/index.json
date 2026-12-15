@@ -1134,8 +1134,22 @@
                     "depth": 0,
                     "runs": [
                         {
-                            "text": "Toolbar",
+                            "text": "Chip Bar",
                             "link": 73
+                        },
+                        {
+                            "text": " — Put picker chips in one scrolling row that peeks once to show there are more, without moving under Reduce Motion."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Toolbar",
+                            "link": 74
                         },
                         {
                             "text": " — Give a screen a bottom row of icon actions with one separate primary action, drawn by each platform's own toolbar."
@@ -1149,7 +1163,7 @@
                     "runs": [
                         {
                             "text": "Toolbar Item",
-                            "link": 74
+                            "link": 75
                         },
                         {
                             "text": " — Configure one toolbar action, menu or primary action with badges, disabled state and accessibility."
@@ -1163,7 +1177,7 @@
                     "runs": [
                         {
                             "text": "Switch",
-                            "link": 75
+                            "link": 76
                         },
                         {
                             "text": " — Configure native boolean settings, server-authoritative state, and accessibility."
@@ -1182,7 +1196,7 @@
                     "runs": [
                         {
                             "text": "ValidatesFields",
-                            "link": 76
+                            "link": 77
                         },
                         {
                             "text": " — Look up the public "
@@ -1203,7 +1217,7 @@
                     "runs": [
                         {
                             "text": "Screen assertions",
-                            "link": 77
+                            "link": 78
                         },
                         {
                             "text": " — Look up the Firstlight "
@@ -1231,7 +1245,7 @@
                     "runs": [
                         {
                             "text": "Compatibility",
-                            "link": 78
+                            "link": 79
                         },
                         {
                             "text": " — Check the currently supported PHP, NativePHP, iOS, Android, and Swift versions."
@@ -1533,6 +1547,10 @@
         {
             "label": "Code Editor",
             "url": "components/code-editor.md"
+        },
+        {
+            "label": "Chip Bar",
+            "url": "components/chip-bar.md"
         },
         {
             "label": "Toolbar",

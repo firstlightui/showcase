@@ -1,0 +1,460 @@
+{
+    "id": "components/chip-bar",
+    "title": "Chip Bar",
+    "description": "One horizontally scrolling row of picker chips that peeks once to show more chips are off screen, skipping the motion under Reduce Motion and stopping when touched.",
+    "group": "Components",
+    "anchors": {
+        "chip-bar": "overview",
+        "complete-example": "complete-example",
+        "props": "props",
+        "children": "children",
+        "the-peek": "the-peek",
+        "events-and-state": "events-and-state",
+        "accessibility": "accessibility",
+        "validation-and-excluded-apis": "validation-and-excluded-apis",
+        "known-issue-on-ios": "known-issue-on-ios",
+        "compatibility": "compatibility",
+        "screenshots": "screenshots"
+    },
+    "chapters": {
+        "overview": {
+            "title": "Overview",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "Chip Bar puts a set of picker chips, such as a bill's date of service, provider, fee schedule and referral, in one row that scrolls sideways. When the row is wider than the screen, it can peek: shortly after it appears it slides a little toward the hidden chips and back, so people notice there is more to scroll to."
+                }
+            ]
+        },
+        "complete-example": {
+            "title": "Complete example",
+            "blocks": [
+                {
+                    "type": "code",
+                    "language": "blade",
+                    "text": "<firstlight:chip-bar a11y-label=\"Bill details\" :peek=\"$sheetOpenedAt\">\n    <firstlight:date-picker native:model=\"serviceDate\" label=\"DOS\" display-text=\"Today\" />\n    <firstlight:select :options=\"$providers\" native:model=\"provider\" label=\"Provider\" />\n    <firstlight:select :options=\"$feeSchedules\" native:model=\"feeSchedule\" label=\"Fee schedule\" />\n    <firstlight:select :options=\"$referrals\" native:model=\"referral\" label=\"Referral\" />\n</firstlight:chip-bar>"
+                },
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Give "
+                        },
+                        {
+                            "text": "peek",
+                            "code": true
+                        },
+                        {
+                            "text": " a new value each time the row should hint again, such as a timestamp or counter set when a sheet opens. Republishing the screen with the same value does nothing."
+                        }
+                    ]
+                }
+            ]
+        },
+        "props": {
+            "title": "Props",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "a11y-label",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Type",
+                            "runs": [
+                                {
+                                    "text": "non-empty "
+                                },
+                                {
+                                    "text": "string",
+                                    "code": true
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Purpose",
+                            "text": "Required. Names the row for VoiceOver and TalkBack, such as Bill details."
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "peek",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Type",
+                            "runs": [
+                                {
+                                    "text": "string",
+                                    "code": true
+                                },
+                                {
+                                    "text": ", "
+                                },
+                                {
+                                    "text": "int",
+                                    "code": true
+                                },
+                                {
+                                    "text": " or "
+                                },
+                                {
+                                    "text": "null",
+                                    "code": true
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Purpose",
+                            "runs": [
+                                {
+                                    "text": "Optional. Each new value peeks once. "
+                                },
+                                {
+                                    "text": "null",
+                                    "code": true
+                                },
+                                {
+                                    "text": " or "
+                                },
+                                {
+                                    "text": "\"\"",
+                                    "code": true
+                                },
+                                {
+                                    "text": " turns the peek off."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "runs": [
+                            {
+                                "text": "class",
+                                "code": true
+                            }
+                        ]
+                    },
+                    "items": [
+                        {
+                            "label": "Type",
+                            "runs": [
+                                {
+                                    "text": "string",
+                                    "code": true
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Purpose",
+                            "text": "External EDGE layout for the row."
+                        }
+                    ]
+                }
+            ]
+        },
+        "children": {
+            "title": "Children",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "Child type"
+                    },
+                    "items": [
+                        {
+                            "label": "Detail",
+                            "runs": [
+                                {
+                                    "text": "Only "
+                                },
+                                {
+                                    "text": "<firstlight:select>",
+                                    "code": true
+                                },
+                                {
+                                    "text": " and "
+                                },
+                                {
+                                    "text": "<firstlight:date-picker>",
+                                    "code": true
+                                },
+                                {
+                                    "text": "."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "Presentation"
+                    },
+                    "items": [
+                        {
+                            "label": "Detail",
+                            "runs": [
+                                {
+                                    "text": "Every child is shown as a chip; you can leave out "
+                                },
+                                {
+                                    "text": "variant=\"chip\"",
+                                    "code": true
+                                },
+                                {
+                                    "text": "."
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "definition",
+                    "term": {
+                        "text": "Count"
+                    },
+                    "items": [
+                        {
+                            "label": "Detail",
+                            "text": "At least one."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "text": "Each chip keeps its own binding, events, validation and accessibility, exactly as it has outside the row."
+                }
+            ]
+        },
+        "the-peek": {
+            "title": "The peek",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "The peek starts about 0.6 seconds after the row appears, slides up to 48 points (dp on Android) toward the hidden chips over about a third of a second, pauses briefly, and slides back to where the row started. It never moves a row whose chips already fit, and it slides less when less is hidden."
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Reduce Motion:",
+                            "strong": true
+                        },
+                        {
+                            "text": " with Reduce Motion on (iOS) or Remove animations on (Android), the row does not move at all. It never jumps instead."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "VoiceOver, Switch Control and TalkBack:",
+                            "strong": true
+                        },
+                        {
+                            "text": " the row does not peek while these are on, so it never moves under a focused chip."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Touch:",
+                            "strong": true
+                        },
+                        {
+                            "text": " if a finger lands on the row during the peek, the row stops where it is and does not slide back, so the peek never undoes a scroll."
+                        }
+                    ]
+                },
+                {
+                    "type": "item",
+                    "marker": "•",
+                    "depth": 0,
+                    "runs": [
+                        {
+                            "text": "Once per value:",
+                            "strong": true
+                        },
+                        {
+                            "text": " each "
+                        },
+                        {
+                            "text": "peek",
+                            "code": true
+                        },
+                        {
+                            "text": " value peeks at most once while the app runs, even if the row is drawn again for the same value."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "text": "The peek is decorative and sends nothing to PHP."
+                }
+            ]
+        },
+        "events-and-state": {
+            "title": "Events and state",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "Chip Bar has no events or model. The scroll position belongs to the row and is not published."
+                }
+            ]
+        },
+        "accessibility": {
+            "title": "Accessibility",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "VoiceOver and TalkBack read the "
+                        },
+                        {
+                            "text": "a11y-label",
+                            "code": true
+                        },
+                        {
+                            "text": " for the row, then each chip with its own label and value. Chips keep the 44-point iOS and 48-dp Android touch targets they have elsewhere."
+                        }
+                    ]
+                }
+            ]
+        },
+        "validation-and-excluded-apis": {
+            "title": "Validation and excluded APIs",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Firstlight rejects a Chip Bar without an "
+                        },
+                        {
+                            "text": "a11y-label",
+                            "code": true
+                        },
+                        {
+                            "text": ", with no children, with a child other than Select or Date Picker, or with a child that sets "
+                        },
+                        {
+                            "text": "variant=\"field\"",
+                            "code": true
+                        },
+                        {
+                            "text": ". Chip Bar rejects labels, values, options, variants, helper and error text, disabled and loading state, icons, sizes, "
+                        },
+                        {
+                            "text": "scrollable",
+                            "code": true
+                        },
+                        {
+                            "text": ", "
+                        },
+                        {
+                            "text": "horizontal",
+                            "code": true
+                        },
+                        {
+                            "text": ", "
+                        },
+                        {
+                            "text": "a11y-hint",
+                            "code": true
+                        },
+                        {
+                            "text": ", and press or other gesture directives."
+                        }
+                    ]
+                }
+            ]
+        },
+        "known-issue-on-ios": {
+            "title": "Known issue on iOS",
+            "blocks": [
+                {
+                    "type": "text",
+                    "text": "On the iOS 27 simulator, a Select chip draws past the bar's edge: the Provider chip in the screenshots below runs over the screen's padding to its edge, where a Date Picker chip would be cut off at the bar's edge. A Select chip is a system menu button, which iOS draws outside the bar's clipping. The row still scrolls and the peek still works. Android cuts every chip off at the bar's edge."
+                }
+            ]
+        },
+        "compatibility": {
+            "title": "Compatibility",
+            "blocks": [
+                {
+                    "type": "text",
+                    "runs": [
+                        {
+                            "text": "Chip Bar supports the versions listed in the current "
+                        },
+                        {
+                            "text": "compatibility reference",
+                            "link": 0
+                        },
+                        {
+                            "text": " and requires both Firstlight native renderers to be compiled into the host application, so an app needs a new native build to use it."
+                        }
+                    ]
+                }
+            ]
+        },
+        "screenshots": {
+            "title": "Screenshots",
+            "blocks": [
+                {
+                    "type": "image",
+                    "src": "documentation/screenshots/chip-bar/ios-light.png",
+                    "text": "Chip Bar on iOS in light mode"
+                },
+                {
+                    "type": "image",
+                    "src": "documentation/screenshots/chip-bar/ios-dark.png",
+                    "text": "Chip Bar on iOS in dark mode"
+                },
+                {
+                    "type": "image",
+                    "src": "documentation/screenshots/chip-bar/android-light.png",
+                    "text": "Chip Bar on Android in light mode"
+                },
+                {
+                    "type": "image",
+                    "src": "documentation/screenshots/chip-bar/android-dark.png",
+                    "text": "Chip Bar on Android in dark mode"
+                }
+            ]
+        }
+    },
+    "links": [
+        {
+            "label": "compatibility reference",
+            "url": "../reference/compatibility.md"
+        }
+    ]
+}
