@@ -46,6 +46,7 @@ dataset('component demos', [
     ['Time Picker', '/components/time-picker'],
     ['Icon Button', '/components/icon-button'],
     ['Toolbar', '/components/toolbar'],
+    ['Chip Bar', '/components/chip-bar'],
     ['List Item', '/components/list-item'],
     ['Collection List', '/components/list'],
     ['Pill Group', '/components/pill-group'],
@@ -98,7 +99,7 @@ it('lists every published component with a tinted icon and no Blade tag overline
     $catalogue = (new ShowcaseHome)->components;
 
     expect(showcaseHeadlines($screen->tree()))->toEqualCanonicalizing(array_column($catalogue, 'label'))
-        ->and($items)->toHaveCount(37);
+        ->and($items)->toHaveCount(38);
 
     foreach ($items as $item) {
         expect($item['props'])->not->toHaveKey('overline')
@@ -140,7 +141,7 @@ it('explains an empty catalogue search and clears it', function () {
         ]);
 
     $screen->press('clearSearch')->assertSet('query', '');
-    expect(showcaseHeadlines($screen->tree()))->toHaveCount(37);
+    expect(showcaseHeadlines($screen->tree()))->toHaveCount(38);
 });
 
 it('pushes each component demo inside the Components tab', function (string $label, string $path) {

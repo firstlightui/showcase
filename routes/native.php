@@ -43,6 +43,7 @@ use App\NativeComponents\Captures\TabsCapture;
 use App\NativeComponents\Captures\TextAreaCapture;
 use App\NativeComponents\Captures\TextFieldCapture;
 use App\NativeComponents\Captures\TimePickerCapture;
+use App\NativeComponents\Captures\ChipBarCapture;
 use App\NativeComponents\Captures\ToolbarCapture;
 use App\NativeComponents\Captures\ToolbarItemCapture;
 use App\NativeComponents\Captures\TransientFeedbackCapture;
@@ -103,6 +104,7 @@ use App\NativeComponents\TextAreaShowcase;
 use App\NativeComponents\TextFieldShowcase;
 use App\NativeComponents\TimePickerShowcase;
 use App\NativeComponents\TodayScreen;
+use App\NativeComponents\ChipBarShowcase;
 use App\NativeComponents\ToolbarShowcase;
 use App\NativeComponents\TransientFeedbackDestination;
 use App\NativeComponents\TransientFeedbackShowcase;
@@ -288,6 +290,14 @@ Route::native('/captures/toolbar', ToolbarCapture::class)
 
 Route::native('/captures/toolbar-item', ToolbarItemCapture::class)
     ->name('captures.toolbar-item')
+    ->layout(ShowcaseLayout::class);
+
+Route::native('/components/chip-bar', ChipBarShowcase::class)
+    ->name('chip-bar')
+    ->layout(ShowcaseLayout::class);
+
+Route::native('/captures/chip-bar', ChipBarCapture::class)
+    ->name('captures.chip-bar')
     ->layout(ShowcaseLayout::class);
 
 Route::native('/components/custom-icons', CustomIconsShowcase::class)
