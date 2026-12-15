@@ -1293,16 +1293,16 @@
         },
         {
             "name": "firstlightui/nativephp",
-            "version": "v1.4.0-beta1",
+            "version": "v1.4.0-beta2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/firstlightui/nativephp.git",
-                "reference": "9e84ff248f98199db66c987dc265a1d2d4510eb4"
+                "reference": "1ad6aaaf8d80b722e44adea6ba358c52e975ee2c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/firstlightui/nativephp/zipball/9e84ff248f98199db66c987dc265a1d2d4510eb4",
-                "reference": "9e84ff248f98199db66c987dc265a1d2d4510eb4",
+                "url": "https://api.github.com/repos/firstlightui/nativephp/zipball/1ad6aaaf8d80b722e44adea6ba358c52e975ee2c",
+                "reference": "1ad6aaaf8d80b722e44adea6ba358c52e975ee2c",
                 "shasum": ""
             },
             "require": {
@@ -1363,8 +1363,8 @@
                 "issues": "https://github.com/firstlightui/nativephp/issues",
                 "source": "https://github.com/firstlightui/nativephp"
             },
-            "time": "2026-12-15T21:22:42+00:00",
-            "published-time": "2026-12-15T21:22:48+00:00"
+            "time": "2026-12-15T22:15:39+00:00",
+            "published-time": "2026-12-15T22:15:46+00:00"
         },
         {
             "name": "firstlightui/quick-controls",

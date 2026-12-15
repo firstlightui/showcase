@@ -12,7 +12,6 @@
         "events-and-state": "events-and-state",
         "accessibility": "accessibility",
         "validation-and-excluded-apis": "validation-and-excluded-apis",
-        "known-issue-on-ios": "known-issue-on-ios",
         "compatibility": "compatibility",
         "screenshots": "screenshots"
     },
@@ -393,15 +392,6 @@
                             "text": ", and press or other gesture directives."
                         }
                     ]
-                }
-            ]
-        },
-        "known-issue-on-ios": {
-            "title": "Known issue on iOS",
-            "blocks": [
-                {
-                    "type": "text",
-                    "text": "On the iOS 27 simulator, a Select chip draws past the bar's edge: the Provider chip in the screenshots below runs over the screen's padding to its edge, where a Date Picker chip would be cut off at the bar's edge. A Select chip is a system menu button, which iOS draws outside the bar's clipping. The row still scrolls and the peek still works. Android cuts every chip off at the bar's edge."
                 }
             ]
         },
